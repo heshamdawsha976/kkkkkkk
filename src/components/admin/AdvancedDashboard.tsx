@@ -3,7 +3,7 @@ import {
   Activity, Users, DollarSign, TrendingUp, BarChart3, PieChart,
   Calendar, Clock, Globe, Zap, Shield, Star, Award, Target,
   ArrowUpRight, ArrowDownRight, ChevronRight, Download,
-  Settings, Refresh, Filter, Search, Bell, MessageCircle,
+  Settings, RefreshCw, Filter, Search, Bell, MessageCircle,
   FileText, Database, Server, Cpu, HardDrive, Wifi
 } from 'lucide-react';
 import { useData } from '../../context/DataContext';
@@ -117,7 +117,7 @@ const AdvancedDashboard: React.FC = () => {
   const recentActivities = [
     { id: 1, type: 'order', message: 'طلب جديد من أحمد محمد - خدمة التحقق الأساسي', time: 'منذ دقيقتين', icon: FileText },
     { id: 2, type: 'user', message: 'مستخدم جديد سارة أحمد انضم للمنصة', time: 'منذ 5 دقائق', icon: Users },
-    { id: 3, type: 'payment', message: 'تم استلام دفعة بقيم�� 299 ريال', time: 'منذ 12 دقيقة', icon: DollarSign },
+    { id: 3, type: 'payment', message: 'تم استلام دفعة بقيمة 299 ريال', time: 'منذ 12 دقيقة', icon: DollarSign },
     { id: 4, type: 'system', message: 'تم تحديث إعدادات الأمان', time: 'منذ 20 دقيقة', icon: Shield },
     { id: 5, type: 'service', message: 'تم إضافة خدمة جديدة - التحقق السريع', time: 'منذ ساعة', icon: Zap }
   ];
@@ -166,7 +166,7 @@ const AdvancedDashboard: React.FC = () => {
         <div className="bg-white dark:bg-gray-800 rounded-xl p-4 border border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">المستخدمون النشطون</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">المستخدمون الن��طون</p>
               <p className="text-2xl font-bold text-green-600">
                 <CounterAnimation value={realTimeData.activeUsers} />
               </p>
