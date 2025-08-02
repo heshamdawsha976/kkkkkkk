@@ -50,8 +50,9 @@ const PreviewMode: React.FC<PreviewModeProps> = ({ elements, theme, viewMode, on
         <div className="flex items-center space-x-4">
           <button
             onClick={() => {
-              // TODO: Open in new tab
-              console.log('Opening in new tab...');
+              // Open current page in new tab
+              const currentUrl = window.location.origin;
+              window.open(currentUrl, '_blank', 'noopener,noreferrer');
             }}
             className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
           >
