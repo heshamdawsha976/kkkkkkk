@@ -54,6 +54,7 @@ const AdminPanel: React.FC = () => {
     { id: 'reports' as TabType, name: 'التقارير', icon: FileText },
     { id: 'backup' as TabType, name: 'النسخ الاحتياطية', icon: Database },
     { id: 'customizer' as TabType, name: 'تخصيص الموقع', icon: Palette },
+    { id: 'admin-settings' as TabType, name: 'إعدادات المدير', icon: User },
     { id: 'settings' as TabType, name: 'إعدادات الموقع', icon: Settings },
   ];
 
