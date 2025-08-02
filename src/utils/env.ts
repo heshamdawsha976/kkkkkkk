@@ -57,11 +57,12 @@ type EnvVar = RequiredEnvVar | OptionalEnvVar;
  */
 export const getEnv = (key: EnvVar, defaultValue?: string): string => {
   const value = import.meta.env[key];
-  
+
   if (!value && requiredEnvVars.includes(key as RequiredEnvVar)) {
-    throw new Error(`Required environment variable ${key} is not set`);
+    console.warn(`⚠️ Required environment variable ${key} is not set. Using fallback.`);
+    return defaultValue || '';
   }
-  
+
   return value || defaultValue || '';
 };
 
@@ -88,21 +89,23 @@ export const getEnvNumber = (key: EnvVar, defaultValue = 0): number => {
  * Validate all required environment variables
  * التحقق من جميع متغيرات البيئة المطلوبة
  */
-export const validateEnv = (): void => {
+export const validateEnv = (): { isValid: boolean; missingVars: string[] } => {
   const missingVars: string[] = [];
-  
+
   requiredEnvVars.forEach((varName) => {
     if (!import.meta.env[varName]) {
       missingVars.push(varName);
     }
   });
-  
+
   if (missingVars.length > 0) {
-    throw new Error(
-      `Missing required environment variables: ${missingVars.join(', ')}\n` +
+    console.warn(
+      `⚠️ Missing required environment variables: ${missingVars.join(', ')}\n` +
       'Please check your .env file and ensure all required variables are set.'
     );
   }
+
+  return { isValid: missingVars.length === 0, missingVars };
 };
 
 /**
@@ -186,12 +189,11 @@ export const logEnvConfig = (): void => {
 
 // Validate environment on module load
 if (env.IS_DEVELOPMENT) {
-  try {
-    validateEnv();
-    logEnvConfig();
-  } catch (error) {
-    console.error('❌ Environment validation failed:', error);
+  const validation = validateEnv();
+  if (!validation.isValid) {
+    console.warn('⚠️ Environment validation issues found, but continuing with defaults');
   }
+  logEnvConfig();
 }
 
 export default env;

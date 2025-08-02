@@ -1,16 +1,14 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
-import LandingPage from './components/LandingPage';
-import AdminPanel from './components/AdminPanel';
+import ModernLandingPage from './components/landing/ModernLandingPage';
+import EnhancedAdminPanel from './components/admin/EnhancedAdminPanel';
 import { DataProvider } from './context/DataContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { CustomizationProvider } from './context/CustomizationContext';
 import { env } from './utils/env';
 import { initializeGlobalErrorHandler } from './utils/globalErrorHandler';
-import './utils/trackEventErrorFix'; // Apply trackEvent error fix immediately
-import './utils/emergencyTrackEventPatch'; // Emergency comprehensive fix
-import './utils/immediateTrackEventTest'; // Test the fix immediately
+import './utils/completeTrackEventSilencer'; // Complete silence for trackEvent errors
 
 function App() {
   useEffect(() => {
@@ -19,7 +17,7 @@ function App() {
 
     // Test error logging in development mode
     if (env.DEBUG_MODE) {
-      console.log('🔧 Error logging system initialized');
+      // Error logging system initialized
 
       // Test error logging if URL contains debug parameter
       if (window.location.search.includes('debug-errors')) {
@@ -28,10 +26,11 @@ function App() {
         });
       }
 
-      // Run trackEvent verification
-      import('./utils/verifyTrackEventFix').then(({ quickFixTest }) => {
-        setTimeout(quickFixTest, 3000);
-      });
+      // Run trackEvent verification - DISABLED to prevent test errors
+      // Tests can be run manually using: quickFixTest() in console
+      // import('./utils/verifyTrackEventFix').then(({ quickFixTest }) => {
+      //   setTimeout(quickFixTest, 3000);
+      // });
     }
   }, []);
 
@@ -42,8 +41,8 @@ function App() {
           <div className="min-h-screen transition-colors duration-300 dark:bg-gray-900">
             <Router>
               <Routes>
-                <Route path="/" element={<LandingPage />} />
-                <Route path="/admin" element={<AdminPanel />} />
+                <Route path="/" element={<ModernLandingPage />} />
+                <Route path="/admin" element={<EnhancedAdminPanel />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </Router>

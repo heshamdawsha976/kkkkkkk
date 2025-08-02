@@ -30,6 +30,7 @@ export interface PageElement {
     animation?: string;
   };
   visible: boolean;
+  order: number;
 }
 
 export interface PageTheme {
@@ -298,9 +299,9 @@ const PageBuilder: React.FC = () => {
   const handlePublishPage = useCallback(async () => {
     try {
       await publishPage();
-      toast.success('تم نشر الصفحة بنجاح! ستظهر التغييرات في الصفحة الرئيسية');
+      toast.success('تم نشر الصفحة بنجا��! ستظهر التغييرات في الصفحة الرئيسية');
     } catch (error) {
-      toast.error('فشل في نشر ��لصفحة');
+      toast.error('فشل في نشر الصفحة');
     }
   }, [publishPage]);
 

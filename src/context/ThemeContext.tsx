@@ -49,10 +49,16 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     }
 
     // Apply theme to document
-    if (newTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
+    try {
+      if (typeof document !== 'undefined') {
+        if (newTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      }
+    } catch (error) {
+      console.warn('Failed to apply theme to document:', error);
     }
   };
 
@@ -65,8 +71,14 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     }
     
     // Apply language to document
-    document.documentElement.lang = newLanguage;
-    document.documentElement.dir = newLanguage === 'ar' ? 'rtl' : 'ltr';
+    try {
+      if (typeof document !== 'undefined') {
+        document.documentElement.lang = newLanguage;
+        document.documentElement.dir = newLanguage === 'ar' ? 'rtl' : 'ltr';
+      }
+    } catch (error) {
+      console.warn('Failed to apply language to document:', error);
+    }
   };
 
   const toggleTheme = () => {
@@ -79,30 +91,52 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 
   // Apply theme on component mount
   useEffect(() => {
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
+    try {
+      if (typeof document !== 'undefined') {
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      }
+    } catch (error) {
+      console.warn('Failed to apply initial theme:', error);
     }
   }, []);
 
   // Apply language on component mount
   useEffect(() => {
-    document.documentElement.lang = language;
-    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    try {
+      if (typeof document !== 'undefined') {
+        document.documentElement.lang = language;
+        document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+      }
+    } catch (error) {
+      console.warn('Failed to apply initial language:', error);
+    }
   }, []);
 
   // Listen for system theme changes
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = (e: MediaQueryListEvent) => {
-      if (!localStorage.getItem('kyctrust_theme')) {
-        setTheme(e.matches ? 'dark' : 'light');
-      }
-    };
+    try {
+      if (typeof window !== 'undefined' && window.matchMedia) {
+        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        const handleChange = (e: MediaQueryListEvent) => {
+          try {
+            if (!localStorage.getItem('kyctrust_theme')) {
+              setTheme(e.matches ? 'dark' : 'light');
+            }
+          } catch (error) {
+            console.warn('Failed to read theme preference:', error);
+          }
+        };
 
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
+        mediaQuery.addEventListener('change', handleChange);
+        return () => mediaQuery.removeEventListener('change', handleChange);
+      }
+    } catch (error) {
+      console.warn('Failed to setup theme listener:', error);
+    }
   }, []);
 
   const value: ThemeContextType = {

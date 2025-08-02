@@ -26,6 +26,26 @@ export const supabase = hasValidConfig ? createClient(
   connectionOptions.supabase
 ) : null;
 
+// Safe Supabase operations helper
+export const safeSupabaseOperation = async <T>(
+  operation: () => Promise<T>,
+  fallback: T
+): Promise<T> => {
+  if (!supabase || !isSupabaseConfigured) {
+    if (isDevelopment) {
+      console.warn('🔄 Supabase not configured, using fallback');
+    }
+    return fallback;
+  }
+
+  try {
+    return await operation();
+  } catch (error) {
+    console.warn('🔄 Supabase operation failed, using fallback:', error);
+    return fallback;
+  }
+};
+
 // Export a flag to check if Supabase is available
 export const isSupabaseConfigured = hasValidConfig;
 

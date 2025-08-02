@@ -67,19 +67,20 @@ export const testErrorLogging = () => {
 
   console.groupEnd();
 
+  console.log("🎯 Running specific trackEvent tests...");
+  runTrackEventTests();
+};
 
-console.log("🎯 Running specific trackEvent tests...");
 async function runTrackEventTests() {
   await testTrackEventErrors();
   console.log("✅ All error logging tests completed. Check the logs above for properly formatted error messages.");
 }
-runTrackEventTests();
 
 /**
  * Simulate the original "[object Object]" error
  * محاكاة خطأ "[object Object]" الأصلي
  */
-const simulateOriginalError = () => {
+export const simulateOriginalError = () => {
   console.group('❌ Simulating Original Error (BAD)');
   
   const fakeError = {
@@ -98,7 +99,7 @@ const simulateOriginalError = () => {
  * Show the fixed error logging
  * إظهار تسجيل الأخطاء المُصحح
  */
-const showFixedErrorLogging = () => {
+export const showFixedErrorLogging = () => {
   console.group('✅ Fixed Error Logging (GOOD)');
   
   const fakeError = {
@@ -111,11 +112,4 @@ const showFixedErrorLogging = () => {
   errorHandlers.database(fakeError, 'track_event', 'analytics_events');
   
   console.groupEnd();
-};
-
-// Export test functions for use in development
-module.exports = {
-  testErrorLogging,
-  simulateOriginalError,
-  showFixedErrorLogging
 };

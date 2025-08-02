@@ -216,7 +216,7 @@ export const SiteSettingsManager: React.FC = () => {
           body: JSON.stringify(settings)
         });
       } catch (apiError) {
-        console.log('API غير متاح، تم الحفظ محلياً فقط');
+        // API fallback - settings saved locally only
       }
       
       setSaveMessage('تم حفظ الإعدادات بنجاح');

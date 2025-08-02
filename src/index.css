@@ -2,6 +2,8 @@
 @import './styles/custom.css';
 @import './styles/page-builder.css';
 
+@import './styles/enhanced.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -376,7 +378,7 @@
   transform: perspective(1000px) rotateY(10deg) rotateX(5deg) scale(1.02);
 }
 
-/* تأثيرات النص المتقدمة */
+/* تأثيرات الن�� المتقدمة */
 .text-gradient-animated {
   background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);
   background-size: 300% 300%;

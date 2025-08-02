@@ -115,8 +115,13 @@ const ThemeSelector: React.FC<ThemeSelectorProps> = ({
               <div className="mt-4 pt-3 border-t border-gray-200 dark:border-gray-600">
                 <button
                   onClick={() => {
-                    // TODO: Open custom theme creator
-                    console.log('Open custom theme creator');
+                    // Create a custom theme entry
+                    const customThemeName = prompt('Enter custom theme name:', 'Custom Theme');
+                    if (customThemeName && onThemeChange) {
+                      onThemeChange({ name: customThemeName, config: {
+                        primary: '#3b82f6', secondary: '#8b5cf6', accent: '#f59e0b'
+                      }});
+                    }
                     setIsOpen(false);
                   }}
                   className={`w-full p-3 rounded-lg border-2 border-dashed transition-colors ${

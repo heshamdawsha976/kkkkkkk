@@ -1,5 +1,6 @@
 import React from 'react';
 import { useCustomization } from '../context/CustomizationContext';
+import { sanitizeCSSCompletely, validateCSSRules } from '../utils/cssSanitizer';
 import { useTheme } from '../context/ThemeContext';
 import ElementRenderer from './admin/VisualEditor/ElementRenderer';
 
@@ -66,14 +67,62 @@ const CustomElementsRenderer: React.FC = () => {
         </section>
       ))}
       
-      {/* Custom CSS Injection */}
+      {/* Secure Custom CSS */}
       {customization.pageLayout?.customCSS && (
-        <style dangerouslySetInnerHTML={{
-          __html: customization.pageLayout.customCSS
-        }} />
+        <SafeCustomCSS css={customization.pageLayout.customCSS} />
       )}
     </div>
   );
+};
+
+/**
+ * Safe Custom CSS Component
+ * مكون CSS مخصص آمن
+ *
+ * Sanitizes CSS to prevent XSS attacks
+ */
+interface SafeCustomCSSProps {
+  css: string;
+}
+
+const SafeCustomCSS: React.FC<SafeCustomCSSProps> = ({ css }) => {
+  // Validate and sanitize CSS
+  const validation = validateCSSRules(css);
+
+  if (!validation.isValid) {
+    console.warn('🚨 Dangerous CSS detected and blocked:', validation.errors);
+    return null;
+  }
+
+  const sanitizedCSS = sanitizeCSSCompletely(css);
+
+  if (!sanitizedCSS) {
+    return null;
+  }
+
+  // Create a style element with sanitized CSS
+  React.useEffect(() => {
+    const styleId = 'kyctrust-custom-css';
+    let styleElement = document.getElementById(styleId) as HTMLStyleElement;
+
+    if (!styleElement) {
+      styleElement = document.createElement('style');
+      styleElement.id = styleId;
+      document.head.appendChild(styleElement);
+    }
+
+    styleElement.textContent = sanitizedCSS;
+
+    return () => {
+      // Cleanup on unmount
+      const element = document.getElementById(styleId);
+      if (element) {
+        element.remove();
+      }
+    };
+  }, [sanitizedCSS]);
+
+  return null; // Component doesn't render anything visually
 };
 
 export default CustomElementsRenderer;

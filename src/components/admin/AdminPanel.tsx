@@ -1,23 +1,34 @@
 import React, { useState } from 'react';
-import { Shield, Settings, Package, CreditCard, Inbox, BarChart3, RefreshCw, Users, FileText, Database, Palette, Edit3 } from 'lucide-react';
+import {
+  Shield, Settings, Package, CreditCard, Inbox, BarChart3, RefreshCw,
+  Users, FileText, Database, Palette, Edit3, User, Move, Paintbrush,
+  Sliders, Grip, Layers, Layout, Grid
+} from 'lucide-react';
 import LoginForm from './LoginForm';
 import Dashboard from './Dashboard';
 import ServicesManager from './ServicesManager';
 import PaymentMethodsManager from './PaymentMethodsManager';
 import OrdersManager from './OrdersManager';
 import SiteSettingsManager from './SiteSettingsManager';
-import AnalyticsPanel from './AnalyticsPanel';
+import AdminSettingsManager from './AdminSettingsManager';
+import DragDropManager from './DragDropManager';
+import ThemeManager from './ThemeManager';
+import LandingPageEditor from './LandingPageEditor';
+import ServicesLayoutEditor from './ServicesLayoutEditor';
+import { AnalyticsPanel } from './AnalyticsPanel';
 import UsersManager from './UsersManager';
 import ReportsManager from './ReportsManager';
-import BackupManager from './BackupManager';
+import { BackupManager } from './BackupManager';
 import LandingPageCustomizer from './LandingPageCustomizer';
 import PageBuilder from './VisualEditor/PageBuilder';
 import { useData } from '../../context/DataContext';
+import { useTheme } from '../../context/ThemeContext';
 
-type TabType = 'dashboard' | 'services' | 'payments' | 'orders' | 'analytics' | 'users' | 'reports' | 'backup' | 'customizer' | 'builder' | 'settings';
+type TabType = 'dashboard' | 'services' | 'services-layout' | 'payments' | 'orders' | 'analytics' | 'users' | 'reports' | 'backup' | 'customizer' | 'builder' | 'landing-editor' | 'drag-drop' | 'themes' | 'admin-settings' | 'settings';
 
 const AdminPanel: React.FC = () => {
   const { refreshData, loading } = useData();
+  const { language } = useTheme();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [activeTab, setActiveTab] = useState<TabType>('dashboard');
 
@@ -35,16 +46,21 @@ const AdminPanel: React.FC = () => {
   }
 
   const tabs = [
-    { id: 'dashboard' as TabType, name: 'لوحة التحكم', icon: Shield },
+    { id: 'dashboard' as TabType, name: 'لوحة الت��كم', icon: Shield },
     { id: 'builder' as TabType, name: 'منشئ الصفحات', icon: Edit3 },
+    { id: 'landing-editor' as TabType, name: 'محرر الهبوط', icon: Layout },
     { id: 'services' as TabType, name: 'إدارة الخدمات', icon: Package },
+    { id: 'services-layout' as TabType, name: 'تخطيط الخدمات', icon: Grid },
     { id: 'payments' as TabType, name: 'طرق الدفع', icon: CreditCard },
     { id: 'orders' as TabType, name: 'الطلبات', icon: Inbox },
     { id: 'analytics' as TabType, name: 'التحليلات', icon: BarChart3 },
+    { id: 'drag-drop' as TabType, name: 'السحب والإفلات', icon: Move },
+    { id: 'themes' as TabType, name: 'الثيمات', icon: Paintbrush },
     { id: 'users' as TabType, name: 'إدارة المستخدمين', icon: Users },
     { id: 'reports' as TabType, name: 'التقارير', icon: FileText },
     { id: 'backup' as TabType, name: 'النسخ الاحتياطية', icon: Database },
     { id: 'customizer' as TabType, name: 'تخصيص الموقع', icon: Palette },
+    { id: 'admin-settings' as TabType, name: 'إعدادات المدير', icon: User },
     { id: 'settings' as TabType, name: 'إعدادات الموقع', icon: Settings },
   ];
 
@@ -54,14 +70,22 @@ const AdminPanel: React.FC = () => {
         return <Dashboard />;
       case 'builder':
         return <PageBuilder />;
+      case 'landing-editor':
+        return <LandingPageEditor />;
       case 'services':
         return <ServicesManager />;
+      case 'services-layout':
+        return <ServicesLayoutEditor />;
       case 'payments':
         return <PaymentMethodsManager />;
       case 'orders':
         return <OrdersManager />;
       case 'analytics':
         return <AnalyticsPanel />;
+      case 'drag-drop':
+        return <DragDropManager />;
+      case 'themes':
+        return <ThemeManager />;
       case 'users':
         return <UsersManager />;
       case 'reports':
@@ -70,6 +94,8 @@ const AdminPanel: React.FC = () => {
         return <BackupManager />;
       case 'customizer':
         return <LandingPageCustomizer />;
+      case 'admin-settings':
+        return <AdminSettingsManager />;
       case 'settings':
         return <SiteSettingsManager />;
       default:
@@ -78,7 +104,7 @@ const AdminPanel: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50" dir="rtl">
+    <div className="min-h-screen bg-gray-50" dir={language === 'ar' ? 'rtl' : 'ltr'}>
       <div className="flex">
         {/* Sidebar */}
         <div className="w-64 bg-white shadow-lg">

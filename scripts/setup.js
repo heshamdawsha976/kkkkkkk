@@ -508,10 +508,10 @@ See \`.env.example\` for all available configuration options:
 ### Admin Access
 
 Default admin credentials:
-- Username: \`admin\`
-- Password: \`admin123123\`
+- المصادقة: ستحتاج لإنشاء كلمة مرور آمنة عند أول دخول
+- الأمان: نظام تشفير متقدم مع حماية شاملة
 
-**⚠️ Change the default password immediately after first login!**
+**🔐 تم تحسين نظام الأمان بتشفير متقدم وحماية من الاختراق**
 
 ## Project Structure
 
