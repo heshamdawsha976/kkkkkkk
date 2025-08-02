@@ -41,17 +41,27 @@ export const serializeError = (error: unknown, context?: ErrorContext): Serializ
     };
   }
 
-  // Handle Supabase errors
-  if (error && typeof error === 'object' && 'message' in error) {
-    const supabaseError = error as any;
-    return {
-      message: supabaseError.message || 'Database error',
-      name: 'SupabaseError',
-      code: supabaseError.code,
-      stack: env.DEBUG_MODE ? supabaseError.details || supabaseError.hint : undefined,
-      timestamp,
-      context
-    };
+  // Handle Supabase errors - more comprehensive check
+  if (error && typeof error === 'object') {
+    const obj = error as any;
+
+    // Check for Supabase PostgrestError pattern
+    if (obj.message || obj.code || obj.details || obj.hint) {
+      return {
+        message: obj.message || obj.details || obj.hint || 'Database operation failed',
+        name: 'SupabaseError',
+        code: obj.code || obj.status || obj.statusCode || '',
+        details: obj.details || obj.hint || '',
+        stack: env.DEBUG_MODE ? (obj.stack || obj.details || obj.hint) : undefined,
+        timestamp,
+        context: {
+          ...context,
+          supabaseError: true,
+          errorType: typeof error,
+          constructor: obj.constructor?.name || 'Object'
+        }
+      };
+    }
   }
 
   // Handle string errors
@@ -70,11 +80,13 @@ export const serializeError = (error: unknown, context?: ErrorContext): Serializ
     if (error && typeof error === 'object') {
       const obj = error as any;
 
-      // Try to get common error properties
-      const message = obj.message || obj.error || obj.description || obj.msg || 'Unknown error occurred';
-      const name = obj.name || obj.type || obj.constructor?.name || 'UnknownError';
-      const code = obj.code || obj.status || obj.statusCode || '';
-      const details = obj.details || obj.detail || obj.hint || '';
+      // Try to get common error properties - improved extraction
+      const message = obj.message || obj.error || obj.description || obj.msg || obj.reason || obj.statusText ||
+                     (obj.toString && obj.toString() !== '[object Object]' ? obj.toString() : '') ||
+                     'Unknown database error occurred';
+      const name = obj.name || obj.type || obj.constructor?.name || 'DatabaseError';
+      const code = obj.code || obj.status || obj.statusCode || obj.errno || '';
+      const details = obj.details || obj.detail || obj.hint || obj.info || '';
 
       // Try to get all enumerable properties
       const properties: Record<string, any> = {};
@@ -82,7 +94,15 @@ export const serializeError = (error: unknown, context?: ErrorContext): Serializ
         Object.keys(obj).forEach(key => {
           const value = obj[key];
           if (value !== undefined && value !== null && typeof value !== 'function') {
-            properties[key] = typeof value === 'object' ? JSON.stringify(value) : String(value);
+            if (typeof value === 'object') {
+              try {
+                properties[key] = JSON.stringify(value);
+              } catch {
+                properties[key] = String(value);
+              }
+            } else {
+              properties[key] = String(value);
+            }
           }
         });
       } catch (e) {
@@ -105,14 +125,17 @@ export const serializeError = (error: unknown, context?: ErrorContext): Serializ
     }
 
     // Fallback for non-object errors
+    const errorString = String(error);
     return {
-      message: String(error) || 'Unknown error occurred',
+      message: errorString && errorString !== '[object Object]' && errorString !== 'undefined' && errorString !== 'null'
+               ? errorString : 'Database operation failed with unknown error',
       name: 'UnknownError',
       timestamp,
       context: {
         ...context,
         errorType: typeof error,
-        primitive: true
+        primitive: true,
+        rawError: errorString
       }
     };
   } catch (serializationError) {
@@ -260,7 +283,7 @@ export const handleUserActionError = (
 
 /**
  * Create error handler with context
- * إنشاء معالج خطأ مع السياق
+ * إنشاء معالج خطأ م�� السياق
  */
 export const createErrorHandler = (defaultContext: ErrorContext) => {
   return (error: unknown, message?: string, additionalContext?: ErrorContext) => {
