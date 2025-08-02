@@ -72,6 +72,10 @@ const AdminPanel: React.FC = () => {
         return <OrdersManager />;
       case 'analytics':
         return <AnalyticsPanel />;
+      case 'drag-drop':
+        return <DragDropManager />;
+      case 'themes':
+        return <ThemeManager />;
       case 'users':
         return <UsersManager />;
       case 'reports':
