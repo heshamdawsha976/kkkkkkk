@@ -594,7 +594,12 @@ export class SupabaseDatabaseService implements DatabaseService {
             const keysStr = limitedKeys.join(', ') + (keys.length > 5 ? '...' : '');
             return `Database error (type: ${constructorName}, properties: [${keysStr}])`;
           } else {
-            return `Database operation failed (empty ${constructorName} object)`;
+            // Handle completely empty objects with more specific messages
+            if (constructorName === 'Object') {
+              return 'Database connection failed - empty response from server';
+            } else {
+              return `Database operation failed (empty ${constructorName} response)`;
+            }
           }
         } catch (e) {
           return 'Database operation failed (object enumeration error)';
@@ -846,7 +851,7 @@ export class LocalStorageDatabaseService implements DatabaseService {
     try {
       // Validate inputs
       if (!eventType || typeof eventType !== 'string') {
-        console.warn('🔧 Offline trackEvent: Invalid eventType provided:', eventType);
+        console.warn('���� Offline trackEvent: Invalid eventType provided:', eventType);
         return;
       }
 
