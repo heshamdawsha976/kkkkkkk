@@ -48,6 +48,8 @@ const AdminPanel: React.FC = () => {
     { id: 'payments' as TabType, name: 'طرق الدفع', icon: CreditCard },
     { id: 'orders' as TabType, name: 'الطلبات', icon: Inbox },
     { id: 'analytics' as TabType, name: 'التحليلات', icon: BarChart3 },
+    { id: 'drag-drop' as TabType, name: 'السحب والإفلات', icon: Move },
+    { id: 'themes' as TabType, name: 'الثيمات', icon: Paintbrush },
     { id: 'users' as TabType, name: 'إدارة المستخدمين', icon: Users },
     { id: 'reports' as TabType, name: 'التقارير', icon: FileText },
     { id: 'backup' as TabType, name: 'النسخ الاحتياطية', icon: Database },
