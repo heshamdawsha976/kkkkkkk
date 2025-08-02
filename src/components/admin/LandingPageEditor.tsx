@@ -5,8 +5,7 @@ import {
   Monitor, Smartphone, Tablet, Code, Download, Upload,
   Layers, Sliders, Sparkles, Target, TrendingUp, Star,
   Users, Clock, Shield, ArrowRight, Heart, Zap,
-  ChevronUp, ChevronDown, MoreVertical, RotateCcw,
-  PaintBucket, Border, Maximize, Minimize
+  ChevronUp, ChevronDown, MoreVertical, RotateCcw
 } from 'lucide-react';
 import { DndProvider, useDrag, useDrop } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
@@ -45,27 +44,6 @@ interface LandingPageSection {
     type: 'none' | 'fadeIn' | 'slideUp' | 'slideLeft' | 'slideRight' | 'zoom' | 'bounce';
     duration: string;
     delay: string;
-  };
-  responsive?: {
-    mobile: { visible: boolean; order: number };
-    tablet: { visible: boolean; order: number };
-    desktop: { visible: boolean; order: number };
-  };
-}
-
-interface LandingPageTemplate {
-  id: string;
-  name: string;
-  description: string;
-  preview: string;
-  sections: LandingPageSection[];
-  globalStyles: {
-    primaryColor: string;
-    secondaryColor: string;
-    accentColor: string;
-    fontFamily: string;
-    fontSize: string;
-    lineHeight: string;
   };
 }
 
@@ -150,57 +128,6 @@ const sectionTemplates: Partial<LandingPageSection>[] = [
     }
   },
   {
-    type: 'stats',
-    name: 'قسم الإحصائيات',
-    content: {
-      title: 'أرقامنا تتحدث',
-      items: [
-        { number: '5000+', label: 'عميل راضي' },
-        { number: '99.9%', label: 'معدل النجاح' },
-        { number: '24/7', label: 'دعم فني' },
-        { number: '< 5 دقائق', label: 'سرعة الاستجابة' }
-      ]
-    },
-    styles: {
-      background: '#1e293b',
-      padding: '4rem 2rem',
-      margin: '0',
-      borderRadius: '0',
-      textAlign: 'center',
-      minHeight: 'auto'
-    }
-  },
-  {
-    type: 'testimonials',
-    name: 'قسم آراء العملاء',
-    content: {
-      title: 'ماذا يقول عملاؤنا',
-      subtitle: 'تجارب حقيقية من عملائنا الكرام',
-      items: [
-        { 
-          name: 'أحمد محمد', 
-          comment: 'خدمة ممتازة وسريعة، أنصح بها بشدة',
-          rating: 5,
-          position: 'مدير شركة'
-        },
-        { 
-          name: 'فاطمة علي', 
-          comment: 'فريق محترف ودعم رائع',
-          rating: 5,
-          position: 'رائدة أعمال'
-        }
-      ]
-    },
-    styles: {
-      background: '#f1f5f9',
-      padding: '4rem 2rem',
-      margin: '0',
-      borderRadius: '0',
-      textAlign: 'center',
-      minHeight: 'auto'
-    }
-  },
-  {
     type: 'cta',
     name: 'دعوة للعمل (CTA)',
     content: {
@@ -275,8 +202,6 @@ const DraggableSection: React.FC<{
       case 'services': return <Grid className="h-4 w-4" />;
       case 'about': return <Users className="h-4 w-4" />;
       case 'features': return <Star className="h-4 w-4" />;
-      case 'stats': return <TrendingUp className="h-4 w-4" />;
-      case 'testimonials': return <Heart className="h-4 w-4" />;
       case 'cta': return <ArrowRight className="h-4 w-4" />;
       default: return <Layout className="h-4 w-4" />;
     }
@@ -292,7 +217,7 @@ const DraggableSection: React.FC<{
         section.visible 
           ? 'border-blue-300 bg-blue-50 dark:bg-blue-900/20 dark:border-blue-600' 
           : 'border-gray-300 bg-gray-50 dark:bg-gray-800 dark:border-gray-600'
-      } hover:border-blue-400 dark:hover:border-blue-500 cursor-move`
+      } hover:border-blue-400 dark:hover:border-blue-500 cursor-move`}
     >
       {/* Drag Handle */}
       <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -379,7 +304,6 @@ export const LandingPageEditor: React.FC = () => {
   const [selectedSection, setSelectedSection] = useState<LandingPageSection | null>(null);
   const [previewMode, setPreviewMode] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
   const [activeTab, setActiveTab] = useState<'sections' | 'edit' | 'style' | 'preview'>('sections');
-  const [isLivePreview, setIsLivePreview] = useState(false);
   const [editForm, setEditForm] = useState<Partial<LandingPageSection>>({});
 
   useEffect(() => {
@@ -398,11 +322,6 @@ export const LandingPageEditor: React.FC = () => {
           type: 'fadeIn',
           duration: '0.6s',
           delay: `${index * 0.1}s`
-        },
-        responsive: {
-          mobile: { visible: true, order: index },
-          tablet: { visible: true, order: index },
-          desktop: { visible: true, order: index }
         }
       } as LandingPageSection));
       
@@ -443,11 +362,6 @@ export const LandingPageEditor: React.FC = () => {
         type: 'fadeIn',
         duration: '0.6s',
         delay: '0s'
-      },
-      responsive: {
-        mobile: { visible: true, order: sections.length },
-        tablet: { visible: true, order: sections.length },
-        desktop: { visible: true, order: sections.length }
       }
     } as LandingPageSection;
 
@@ -550,18 +464,6 @@ export const LandingPageEditor: React.FC = () => {
           </div>
           
           <div className="flex items-center space-x-3 space-x-reverse">
-            <button
-              onClick={() => setIsLivePreview(!isLivePreview)}
-              className={`px-4 py-2 rounded-lg flex items-center transition-colors ${
-                isLivePreview 
-                  ? 'bg-green-600 hover:bg-green-700 text-white'
-                  : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
-              }`}
-            >
-              <Eye className="h-4 w-4 mr-2" />
-              {isLivePreview ? 'إخفاء المعاينة' : 'معاينة حية'}
-            </button>
-            
             <button
               onClick={exportPage}
               className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center"
@@ -858,7 +760,7 @@ export const LandingPageEditor: React.FC = () => {
                                    bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
                         >
                           <option value="right">يمين</option>
-                          <option value="center">و��ط</option>
+                          <option value="center">وسط</option>
                           <option value="left">يسار</option>
                         </select>
                       </div>
@@ -878,29 +780,6 @@ export const LandingPageEditor: React.FC = () => {
                           className="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg
                                    bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
                         />
-                      </div>
-                      
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                          نوع الرسم المتحرك
-                        </label>
-                        <select
-                          value={editForm.animation?.type || 'fadeIn'}
-                          onChange={(e) => setEditForm({
-                            ...editForm, 
-                            animation: {...editForm.animation, type: e.target.value as any}
-                          })}
-                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg
-                                   bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
-                        >
-                          <option value="none">بدون رسوم متحركة</option>
-                          <option value="fadeIn">تلاشي</option>
-                          <option value="slideUp">انزلاق لأعلى</option>
-                          <option value="slideLeft">انزلاق لليسار</option>
-                          <option value="slideRight">انزلاق لليمين</option>
-                          <option value="zoom">تكبير</option>
-                          <option value="bounce">ارتداد</option>
-                        </select>
                       </div>
                     </div>
                   </div>
@@ -955,7 +834,7 @@ export const LandingPageEditor: React.FC = () => {
                     .map((section) => (
                       <div
                         key={section.id}
-                        className={`relative transition-all duration-300 ${
+                        className={`relative transition-all duration-300 cursor-pointer ${
                           selectedSection?.id === section.id ? 'ring-2 ring-blue-500' : ''
                         }`}
                         style={{
@@ -971,19 +850,19 @@ export const LandingPageEditor: React.FC = () => {
                         {/* Section Content Preview */}
                         <div className="text-center">
                           {section.content.title && (
-                            <h2 className="text-2xl font-bold mb-4" style={{ color: section.content.textColor }}>
+                            <h2 className="text-2xl font-bold mb-4" style={{ color: section.content.textColor || '#ffffff' }}>
                               {section.content.title}
                             </h2>
                           )}
                           
                           {section.content.subtitle && (
-                            <p className="text-lg mb-4 opacity-80" style={{ color: section.content.textColor }}>
+                            <p className="text-lg mb-4 opacity-80" style={{ color: section.content.textColor || '#ffffff' }}>
                               {section.content.subtitle}
                             </p>
                           )}
                           
                           {section.content.description && (
-                            <p className="mb-6 opacity-70" style={{ color: section.content.textColor }}>
+                            <p className="mb-6 opacity-70" style={{ color: section.content.textColor || '#ffffff' }}>
                               {section.content.description}
                             </p>
                           )}
@@ -1001,17 +880,6 @@ export const LandingPageEditor: React.FC = () => {
                                 <div key={index} className="p-4 bg-white bg-opacity-10 rounded-lg">
                                   <h4 className="font-medium mb-2">{item.title}</h4>
                                   <p className="text-sm opacity-70">{item.description}</p>
-                                </div>
-                              ))}
-                            </div>
-                          )}
-                          
-                          {section.type === 'stats' && section.content.items && (
-                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
-                              {section.content.items.map((item: any, index: number) => (
-                                <div key={index} className="text-center">
-                                  <div className="text-3xl font-bold mb-2">{item.number}</div>
-                                  <div className="text-sm opacity-70">{item.label}</div>
                                 </div>
                               ))}
                             </div>
