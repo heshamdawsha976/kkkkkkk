@@ -13,6 +13,7 @@ import './utils/emergencyTrackEventPatch'; // Emergency comprehensive fix
 import './utils/immediateTrackEventTest'; // Test the fix immediately
 import './utils/testTrackEventFix'; // Test enhanced error handling
 import './utils/testTrackEventErrorFix'; // Test latest error handling fixes
+import './utils/trackEventErrorMonitor'; // Real-time error monitoring
 
 function App() {
   useEffect(() => {
