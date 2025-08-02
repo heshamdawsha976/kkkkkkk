@@ -366,13 +366,18 @@ export class SupabaseDatabaseService implements DatabaseService {
 
       if (errorRateLimiter.shouldLogError(errorKey)) {
         // Add additional context for better debugging
-        console.error('🚨 trackEvent database error:', {
-          originalError: error,
-          extractedMessage: errorMessage,
+        console.error('🚨 trackEvent database error:', JSON.stringify({
+          message: errorMessage,
           eventType,
           metadataKeys: metadata ? Object.keys(metadata) : [],
-          timestamp: new Date().toISOString()
-        });
+          timestamp: new Date().toISOString(),
+          errorDetails: {
+            type: typeof error,
+            constructor: error?.constructor?.name || 'Unknown',
+            keys: error && typeof error === 'object' ? Object.keys(error) : [],
+            rawMessage: error instanceof Error ? error.message : (error?.message || String(error))
+          }
+        }, null, 2));
 
         errorHandlers.database(error, 'track_event', 'analytics_events');
       } else {
