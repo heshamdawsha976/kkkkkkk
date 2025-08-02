@@ -330,6 +330,49 @@ export class SupabaseDatabaseService implements DatabaseService {
     }
   }
 
+  // Analyze error context to provide better insights
+  private analyzeErrorContext(error: unknown): string {
+    try {
+      // Check if it's a network-related error
+      if (this.isNetworkError(error)) {
+        return 'network_error';
+      }
+
+      // Check if it's a Supabase configuration issue
+      if (!supabase || !supabase.supabaseUrl) {
+        return 'supabase_not_configured';
+      }
+
+      // Check if it's an empty object (common with connection issues)
+      if (error && typeof error === 'object') {
+        const keys = this.safeGetKeys(error);
+        if (keys.length === 0) {
+          return 'empty_error_object_connection_issue';
+        }
+
+        // Check for specific Supabase error patterns
+        const errorCode = this.safeGetProperty(error, 'code');
+        if (errorCode) {
+          if (errorCode.startsWith('PGRST')) {
+            return 'postgrest_api_error';
+          }
+          if (errorCode === '42P01') {
+            return 'table_does_not_exist';
+          }
+          if (errorCode === '42703') {
+            return 'column_does_not_exist';
+          }
+        }
+
+        return 'supabase_database_error';
+      }
+
+      return 'unknown_error_type';
+    } catch (e) {
+      return 'error_analysis_failed';
+    }
+  }
+
   // Check if error is network-related
   private isNetworkError(error: any): boolean {
     if (!error) return false;
