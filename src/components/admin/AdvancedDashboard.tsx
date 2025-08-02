@@ -58,7 +58,7 @@ const AdvancedDashboard: React.FC = () => {
       changeType: 'increase',
       icon: DollarSign,
       color: 'bg-gradient-to-r from-green-500 to-emerald-600',
-      description: 'ريال سعودي هذا الشهر'
+      description: 'دولار أمريكي هذا الشهر'
     },
     {
       title: 'العملاء الجدد',
@@ -117,8 +117,8 @@ const AdvancedDashboard: React.FC = () => {
   const recentActivities = [
     { id: 1, type: 'order', message: 'طلب جديد من أحمد محمد - خدمة التحقق الأساسي', time: 'منذ دقيقتين', icon: FileText },
     { id: 2, type: 'user', message: 'مستخدم جديد سارة أحمد انضم للمنصة', time: 'منذ 5 دقائق', icon: Users },
-    { id: 3, type: 'payment', message: 'تم استلام دفعة بقيمة 299 ريال', time: 'منذ 12 دقيقة', icon: DollarSign },
-    { id: 4, type: 'system', message: 'تم تحديث إعدادات الأمان', time: 'منذ 20 دقيقة', icon: Shield },
+    { id: 3, type: 'payment', message: 'تم استلام دفعة بقيمة 299 دولار', time: 'منذ 12 دقيقة', icon: DollarSign },
+    { id: 4, type: 'system', message: 'تم تحديث إعدادا�� الأمان', time: 'منذ 20 دقيقة', icon: Shield },
     { id: 5, type: 'service', message: 'تم إضافة خدمة جديدة - التحقق السريع', time: 'منذ ساعة', icon: Zap }
   ];
 
@@ -343,7 +343,7 @@ const AdvancedDashboard: React.FC = () => {
           </div>
           
           <button className="w-full mt-4 py-2 text-sm text-blue-600 hover:text-blue-700 transition-colors">
-            عرض جميع الأنشطة
+            عرض جميع ال��نشطة
           </button>
         </div>
       </div>

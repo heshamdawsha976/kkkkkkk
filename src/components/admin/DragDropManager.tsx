@@ -169,7 +169,7 @@ export const DragDropManager: React.FC = () => {
     setCategories(newCategories);
     setDragOverCategory(null);
     
-    toast.success(`تم نقل "${item.name}" إلى "${targetCategory.name}"`);
+    toast.success(`تم نقل "${item.name}" إل�� "${targetCategory.name}"`);
   };
 
   const handleItemAction = (action: 'edit' | 'delete' | 'toggle' | 'duplicate' | 'feature', item: DragDropItem) => {
@@ -219,7 +219,7 @@ export const DragDropManager: React.FC = () => {
           const itemIndex = updatedCategories[categoryIndex].items.findIndex(i => i.id === item.id);
           updatedCategories[categoryIndex].items.splice(itemIndex + 1, 0, duplicatedItem);
           setCategories(updatedCategories);
-          toast.success('تم إنشاء نسخة من العنصر');
+          toast.success('تم ��نشاء نسخة من العنصر');
         }
         break;
         
@@ -338,7 +338,7 @@ export const DragDropManager: React.FC = () => {
             إدارة السحب والإفلات
           </h2>
           <p className="text-gray-600 dark:text-gray-400">
-            تنظيم وترتيب الخدمات والعناصر باستخدام الس��ب والإفلات
+            تنظيم وترتيب الخدمات والعناصر باستخدام السحب والإفلات
           </p>
         </div>
         
@@ -633,7 +633,7 @@ export const DragDropManager: React.FC = () => {
                                   <div className="flex items-center text-sm">
                                     <DollarSign className="h-4 w-4 text-gray-400 mr-1" />
                                     <span className="font-medium text-gray-900 dark:text-white">
-                                      {item.price} ريال
+                                      ${item.price}
                                     </span>
                                   </div>
                                 )}

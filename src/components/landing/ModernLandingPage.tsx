@@ -215,6 +215,7 @@ const ModernLandingPage: React.FC = () => {
 
             {/* Mobile Menu Button */}
             <div className="lg:hidden flex items-center space-x-reverse space-x-4">
+              <LanguageToggle />
               <ThemeToggle />
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -277,7 +278,7 @@ const ModernLandingPage: React.FC = () => {
 
       {/* Modern Hero Section */}
       <ModernHeroSection
-        title="مرحباً بك في عصر"
+        title="مرحباً ��ك في عصر"
         titleGradient="الخدمات الرقمية المتطورة"
         subtitle="نحن نقود التحول الرقمي بحلول مبتكرة وموثوقة"
         description="منصة شاملة تجمع بين أحدث التقنيات والخبرة العميقة لتقديم خدمات رقمية استثنائية تلبي جميع احتياجاتك المالية والتجارية بأعلى معايير الجودة والأمان والابتكار"
@@ -346,7 +347,7 @@ const ModernLandingPage: React.FC = () => {
               </h2>
               
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
-                منذ تأسيسنا، نلتزم بتقديم خدمات رقمية متطورة تجمع بين الابتكار والأمان والموثوقية. نحن نؤمن بأن التكنولوجيا يجب أن تكون في خدمة الإنسان وتسهل حياته اليومية.
+                منذ تأسيسنا، نلتزم بتقديم خ��مات رقمية متطورة تجمع بين الابتكار والأمان والموثوقية. نحن نؤمن بأن التكنولوجيا يجب أن تكون في خدمة الإنسان وتسهل حياته اليومية.
               </p>
               
               <div className="space-y-4 mb-8">
@@ -421,7 +422,7 @@ const ModernLandingPage: React.FC = () => {
                         {service.price}
                       </span>
                       <span className="text-sm text-gray-500 dark:text-gray-400 mr-1">
-                        {service.currency || 'ريال'}
+                        {service.currency || '$'}
                       </span>
                     </div>
                   </div>

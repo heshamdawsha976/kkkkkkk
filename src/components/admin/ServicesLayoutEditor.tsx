@@ -177,7 +177,7 @@ const DraggableService: React.FC<{
             </p>
             <div className="flex items-center space-x-2 space-x-reverse mt-2">
               <span className="text-lg font-bold text-blue-600 dark:text-blue-400">
-                {service.price} ريال
+                ${service.price}
               </span>
               <span className="text-xs px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded">
                 {service.category}
@@ -291,7 +291,7 @@ const CategorySection: React.FC<{
                 {category.name}
               </h3>
               <p className="text-sm text-gray-500 dark:text-gray-400">
-                {category.services.length} خدمة | التخطيط: {category.layout}
+                {category.services.length} خدمة | ال��خطيط: {category.layout}
               </p>
             </div>
           </div>
@@ -381,7 +381,7 @@ const CategorySection: React.FC<{
                 >
                   <option value="0.5rem">صغيرة</option>
                   <option value="1rem">متوسطة</option>
-                  <option value="1.5rem">كب��رة</option>
+                  <option value="1.5rem">كبيرة</option>
                   <option value="2rem">كبيرة جداً</option>
                 </select>
               </div>

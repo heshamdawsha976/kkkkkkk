@@ -183,7 +183,7 @@ const LandingPageWithDatabase: React.FC = () => {
                         <Shield className="h-8 w-8 text-white" />
                       </div>
                       <span className="text-2xl font-bold text-blue-600 dark:text-blue-400">
-                        {service.price} {service.currency || 'ريال'}
+                        {service.price} {service.currency || '$'}
                       </span>
                     </div>
                     
