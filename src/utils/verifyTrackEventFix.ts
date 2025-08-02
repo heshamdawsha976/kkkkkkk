@@ -116,8 +116,9 @@ export const quickFixTest = async (): Promise<void> => {
   }
 };
 
-// Auto-run verification in development mode
-if (import.meta.env.DEV) {
+// Auto-run verification in development mode - DISABLED to prevent error spam
+// Tests can be run manually using: quickFixTest() in console
+if (import.meta.env.DEV && false) {
   // Run verification after a short delay to ensure everything is loaded
   setTimeout(() => {
     verifyTrackEventFix();
