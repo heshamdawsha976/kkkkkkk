@@ -184,7 +184,7 @@ export const serializeError = (error: unknown, context?: ErrorContext): Serializ
 
 /**
  * Log error with proper serialization
- * تسجيل الخطأ مع ��لتسلسل المناسب
+ * تسجيل الخطأ مع التسلسل المناسب
  */
 export const logError = (
   error: unknown,
@@ -355,6 +355,7 @@ export default {
   logWarning,
   logInfo,
   serializeError,
+  extractErrorMessage,
   errorHandlers,
   createErrorHandler
 };
