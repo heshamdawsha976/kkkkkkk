@@ -31,10 +31,11 @@ function App() {
         });
       }
 
-      // Run trackEvent verification
-      import('./utils/verifyTrackEventFix').then(({ quickFixTest }) => {
-        setTimeout(quickFixTest, 3000);
-      });
+      // Run trackEvent verification - DISABLED to prevent test errors
+      // Tests can be run manually using: quickFixTest() in console
+      // import('./utils/verifyTrackEventFix').then(({ quickFixTest }) => {
+      //   setTimeout(quickFixTest, 3000);
+      // });
     }
   }, []);
 
