@@ -256,9 +256,15 @@ export class SupabaseDatabaseService implements DatabaseService {
         return;
       }
 
-      // Ensure supabase is available
+      // Ensure supabase is available and properly configured
       if (!supabase) {
         console.warn('🔧 trackEvent: Supabase client not available, using offline storage');
+        return this.offlineTrackEvent(eventType, metadata);
+      }
+
+      // Check if Supabase is properly configured
+      if (!supabase.supabaseUrl || !supabase.supabaseKey) {
+        console.warn('🔧 trackEvent: Supabase not properly configured (missing URL or key), using offline storage');
         return this.offlineTrackEvent(eventType, metadata);
       }
 
