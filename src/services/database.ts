@@ -272,6 +272,9 @@ export class SupabaseDatabaseService implements DatabaseService {
         });
 
       if (error) {
+        // Add more context about the error source
+        const errorContext = this.analyzeErrorContext(error);
+
         console.debug('🔍 trackEvent Supabase error details:', {
           error: this.buildSafeErrorDetails(error),
           message: this.extractErrorMessage(error),
@@ -279,7 +282,8 @@ export class SupabaseDatabaseService implements DatabaseService {
           details: this.safeGetProperty(error, 'details'),
           hint: this.safeGetProperty(error, 'hint'),
           errorType: typeof error,
-          constructor: error?.constructor?.name
+          constructor: error?.constructor?.name,
+          context: errorContext
         });
 
         // Check if it's a network error
@@ -851,7 +855,7 @@ export class LocalStorageDatabaseService implements DatabaseService {
     try {
       // Validate inputs
       if (!eventType || typeof eventType !== 'string') {
-        console.warn('���� Offline trackEvent: Invalid eventType provided:', eventType);
+        console.warn('🔧 Offline trackEvent: Invalid eventType provided:', eventType);
         return;
       }
 
