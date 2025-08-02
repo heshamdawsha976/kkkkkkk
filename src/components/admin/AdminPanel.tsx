@@ -14,6 +14,7 @@ import AdminSettingsManager from './AdminSettingsManager';
 import DragDropManager from './DragDropManager';
 import ThemeManager from './ThemeManager';
 import LandingPageEditor from './LandingPageEditor';
+import ServicesLayoutEditor from './ServicesLayoutEditor';
 import { AnalyticsPanel } from './AnalyticsPanel';
 import UsersManager from './UsersManager';
 import ReportsManager from './ReportsManager';
