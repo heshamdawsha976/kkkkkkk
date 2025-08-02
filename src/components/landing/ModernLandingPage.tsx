@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { 
-  Shield, CheckCircle, CreditCard, MessageCircle, Star, ArrowRight, 
-  Clock, Users, Award, Zap, Globe, TrendingUp, Lock, Heart, 
+import {
+  Shield, CheckCircle, CreditCard, MessageCircle, Star, ArrowRight,
+  Clock, Users, Award, Zap, Globe, TrendingUp, Lock, Heart,
   Sparkles, Phone, Mail, MapPin, Menu, X, Rocket, Target,
   ChevronDown, CheckSquare, Eye, Instagram, Twitter, Linkedin, Youtube,
   Play, Download, Upload, Layers, Palette, Code, Settings,
-  Database, Server, Wifi, Monitor, Smartphone, Tablet
+  Database, Server, Wifi, Monitor, Smartphone, Tablet, Package
 } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -130,7 +130,7 @@ const ModernLandingPage: React.FC = () => {
       <SEOOptimizer 
         title={siteSettings?.company_name || "KYCtrust - خدمات التحقق الرقمية المتطورة"}
         description="منصة رائدة في خدمات التحقق الرقمية والخدمات المالية المتطورة مع تقنيات حديثة وأمان عالي"
-        keywords="KYC, التحقق الرقمي, الخدمات المالية, الأمان الرقمي, ��لتكنولوجيا المالية"
+        keywords="KYC, التحقق الرقمي, الخدمات المالية, الأمان الرقمي, التكنولوجيا المالية"
       />
       <PerformanceTracker />
 
@@ -165,7 +165,7 @@ const ModernLandingPage: React.FC = () => {
                 { id: 'about', label: 'من نحن', icon: Users },
                 { id: 'services', label: 'خدماتنا', icon: Package },
                 { id: 'features', label: 'المميزات', icon: Star },
-                { id: 'testimonials', label: 'آراء العملاء', icon: Heart },
+                { id: 'testimonials', label: 'آراء الع��لاء', icon: Heart },
                 { id: 'contact', label: 'تواصل معنا', icon: MessageCircle }
               ].map((item) => (
                 <a
@@ -280,7 +280,7 @@ const ModernLandingPage: React.FC = () => {
         title="مرحباً بك في عصر"
         titleGradient="الخدمات الرقمية المتطورة"
         subtitle="نحن نقود التحول الرقمي بحلول مبتكرة وموثوقة"
-        description="منصة شاملة تجمع بين أحدث التقنيات والخبرة ��لعميقة لتقديم خدمات رقمية استثنائية تلبي جميع احتياجاتك المالية والتجارية بأعلى معايير الجودة والأمان والابتكار"
+        description="منصة شاملة تجمع بين أحدث التقنيات والخبرة العميقة لتقديم خدمات رقمية استثنائية تلبي جميع احتياجاتك المالية والتجارية بأعلى معايير الجودة والأمان والابتكار"
         primaryButtonText="استكشف خدماتنا"
         secondaryButtonText="شاهد العرض التوضيحي"
         onPrimaryClick={() => handleWhatsAppContact()}
@@ -383,7 +383,7 @@ const ModernLandingPage: React.FC = () => {
           <div className="text-center mb-16">
             <div className="inline-flex items-center px-4 py-2 bg-purple-100 dark:bg-purple-900/30 rounded-full mb-6">
               <Package className="h-4 w-4 text-purple-600 ml-2" />
-              <span className="text-purple-600 dark:text-purple-400 text-sm font-medium">خدماتنا المتميز��</span>
+              <span className="text-purple-600 dark:text-purple-400 text-sm font-medium">خدماتنا المتميزة</span>
             </div>
             
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-white">
@@ -510,7 +510,7 @@ const ModernLandingPage: React.FC = () => {
               },
               {
                 icon: Globe,
-                title: 'تغطية شاملة',
+                title: 'تغطية شامل��',
                 description: 'خدمات متوفرة في جميع أنحاء المملكة مع إمكانية التوسع عالمياً',
                 color: 'from-green-500 to-teal-600',
                 bgColor: 'from-green-50 to-teal-50 dark:from-green-900/20 dark:to-teal-900/20'
