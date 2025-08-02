@@ -184,7 +184,7 @@ export const serializeError = (error: unknown, context?: ErrorContext): Serializ
 
 /**
  * Log error with proper serialization
- * تسجيل الخطأ مع التسلسل المناسب
+ * تسجيل الخطأ مع ��لتسلسل المناسب
  */
 export const logError = (
   error: unknown,
@@ -325,12 +325,29 @@ export const createErrorHandler = (defaultContext: ErrorContext) => {
   };
 };
 
+/**
+ * Extract user-friendly error message from any error
+ * استخراج رسالة خطأ مفهومة للمستخدم من أي خطأ
+ */
+export const extractErrorMessage = (error: unknown): string => {
+  const serialized = serializeError(error);
+
+  // Return the most user-friendly message available
+  if (serialized.message && serialized.message !== '[object Object]') {
+    return serialized.message;
+  }
+
+  // Fallback to a generic message if serialization failed
+  return 'An unexpected error occurred. Please try again.';
+};
+
 // Export commonly used error handlers
 export const errorHandlers = {
   network: handleNetworkError,
   database: handleDatabaseError,
   userAction: handleUserActionError,
-  component: handleComponentError
+  component: handleComponentError,
+  extractErrorMessage
 };
 
 export default {
