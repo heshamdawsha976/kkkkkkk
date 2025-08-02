@@ -274,28 +274,51 @@ export const LandingPageEditor: React.FC = () => {
   const [editForm, setEditForm] = useState<Partial<LandingPageSection>>({});
 
   useEffect(() => {
-    // Load saved sections from localStorage
-    const savedSections = localStorage.getItem('landing-page-sections');
-    if (savedSections) {
-      setSections(JSON.parse(savedSections));
-    } else {
-      // Initialize with default sections
-      const defaultSections: LandingPageSection[] = sectionTemplates.map((template, index) => ({
-        id: `section-${Date.now()}-${index}`,
-        ...template,
-        order: index,
-        visible: true,
-        animation: {
-          type: 'fadeIn',
-          duration: '0.6s',
-          delay: `${index * 0.1}s`
-        }
-      } as LandingPageSection));
-      
-      setSections(defaultSections);
-      saveSections(defaultSections);
-    }
+    loadSections();
   }, []);
+
+  const loadSections = async () => {
+    try {
+      const sections = await landingPageService.getLandingPageSections();
+      if (sections.length > 0) {
+        setSections(sections);
+      } else {
+        // Initialize with default sections if none exist
+        const defaultSections: LandingPageSection[] = sectionTemplates.map((template, index) => ({
+          id: `section-${Date.now()}-${index}`,
+          order: index,
+          visible: true,
+          ...template,
+          styles: {
+            background: '#ffffff',
+            padding: '4rem 2rem',
+            margin: '0',
+            borderRadius: '0',
+            textAlign: 'center',
+            minHeight: 'auto',
+            ...template.styles
+          },
+          animation: {
+            type: 'fadeIn',
+            duration: '0.6s',
+            delay: `${index * 0.1}s`
+          }
+        } as LandingPageSection));
+
+        setSections(defaultSections);
+        await saveSections(defaultSections);
+      }
+    } catch (error) {
+      console.error('Error loading sections:', error);
+      toast.error('فشل في تحميل أقسام الصفحة');
+
+      // Fallback to localStorage
+      const savedSections = localStorage.getItem('landing-page-sections');
+      if (savedSections) {
+        setSections(JSON.parse(savedSections));
+      }
+    }
+  };
 
   const saveSections = async (newSections: LandingPageSection[]) => {
     try {
@@ -725,7 +748,7 @@ export const LandingPageEditor: React.FC = () => {
                       
                       <div>
                         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                          محا��اة النص
+                          محاذاة النص
                         </label>
                         <select
                           value={editForm.styles?.textAlign || 'center'}
