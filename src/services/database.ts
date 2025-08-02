@@ -272,11 +272,33 @@ export class SupabaseDatabaseService implements DatabaseService {
         });
 
       if (error) {
+        console.debug('🔍 trackEvent Supabase error details:', {
+          error,
+          message: error.message,
+          code: error.code,
+          details: error.details,
+          hint: error.hint,
+          errorType: typeof error,
+          constructor: error.constructor?.name
+        });
+
         // Check if it's a network error
         if (this.isNetworkError(error)) {
           console.warn('🌐 trackEvent: Network error detected, storing offline');
           return this.offlineTrackEvent(eventType, metadata);
         }
+
+        // Check for specific database errors that should be handled gracefully
+        if (error.code === 'PGRST301' || error.code === '42P01' || error.code === '42703') {
+          console.warn('🏗️ trackEvent: Database schema issue detected:', {
+            code: error.code,
+            message: error.message,
+            hint: error.hint,
+            fallback: 'storing offline'
+          });
+          return this.offlineTrackEvent(eventType, metadata);
+        }
+
         // Use specific error handling for trackEvent
         this.handleTrackEventError(error, eventType, metadata);
       }
