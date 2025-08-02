@@ -22,7 +22,7 @@ import LandingPageCustomizer from './LandingPageCustomizer';
 import PageBuilder from './VisualEditor/PageBuilder';
 import { useData } from '../../context/DataContext';
 
-type TabType = 'dashboard' | 'services' | 'payments' | 'orders' | 'analytics' | 'users' | 'reports' | 'backup' | 'customizer' | 'builder' | 'drag-drop' | 'themes' | 'admin-settings' | 'settings';
+type TabType = 'dashboard' | 'services' | 'payments' | 'orders' | 'analytics' | 'users' | 'reports' | 'backup' | 'customizer' | 'builder' | 'landing-editor' | 'drag-drop' | 'themes' | 'admin-settings' | 'settings';
 
 const AdminPanel: React.FC = () => {
   const { refreshData, loading } = useData();
