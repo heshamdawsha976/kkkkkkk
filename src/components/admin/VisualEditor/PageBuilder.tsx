@@ -300,7 +300,7 @@ const PageBuilder: React.FC = () => {
       await publishPage();
       toast.success('تم نشر الصفحة بنجاح! ستظهر التغييرات في الصفحة الرئيسية');
     } catch (error) {
-      toast.error('فشل في نشر ��لصفحة');
+      toast.error('فشل في نشر الصفحة');
     }
   }, [publishPage]);
 
