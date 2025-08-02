@@ -70,11 +70,17 @@ export class LandingPageService {
         .eq('active', true)
         .order('created_at', { ascending: false });
 
-      if (error) throw error;
+      if (error) {
+        console.warn('Database error fetching page templates:', errorHandlers.extractErrorMessage(error));
+        // Return empty array instead of throwing for template fetching
+        return [];
+      }
+
       return data || [];
     } catch (error) {
-      console.error('Error fetching page templates:', error);
-      throw errorHandlers.extractErrorMessage(error);
+      console.warn('Network error fetching page templates:', errorHandlers.extractErrorMessage(error));
+      // Return empty array for graceful degradation
+      return [];
     }
   }
 
