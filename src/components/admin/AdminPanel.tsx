@@ -6,7 +6,7 @@ import ServicesManager from './ServicesManager';
 import PaymentMethodsManager from './PaymentMethodsManager';
 import OrdersManager from './OrdersManager';
 import SiteSettingsManager from './SiteSettingsManager';
-import AnalyticsPanel from './AnalyticsPanel';
+import { AnalyticsPanel } from './AnalyticsPanel';
 import UsersManager from './UsersManager';
 import ReportsManager from './ReportsManager';
 import BackupManager from './BackupManager';
