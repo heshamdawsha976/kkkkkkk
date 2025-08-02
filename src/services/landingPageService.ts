@@ -203,7 +203,7 @@ export class LandingPageService {
   async getLandingPageSections(): Promise<LandingPageSection[]> {
     try {
       const templates = await this.getPageTemplates('landing');
-      
+
       if (templates.length > 0) {
         // Return the first active template's sections
         const defaultTemplate = templates.find(t => t.is_default) || templates[0];
@@ -213,11 +213,47 @@ export class LandingPageService {
       // Return empty array if no templates found
       return [];
     } catch (error) {
-      console.error('Error fetching landing page sections:', error);
+      console.error('Error fetching landing page sections:', errorHandlers.extractErrorMessage(error));
+
       // Fallback to localStorage if database fails
-      const savedSections = localStorage.getItem('landing-page-sections');
-      return savedSections ? JSON.parse(savedSections) : [];
+      try {
+        const savedSections = localStorage.getItem('landing-page-sections');
+        if (savedSections) {
+          return JSON.parse(savedSections);
+        }
+      } catch (localStorageError) {
+        console.warn('Failed to load from localStorage:', localStorageError);
+      }
+
+      // Return default sections if all else fails
+      return this.getDefaultLandingSections();
     }
+  }
+
+  private getDefaultLandingSections(): LandingPageSection[] {
+    return [
+      {
+        id: 'hero-default',
+        type: 'hero',
+        name: 'Hero Section',
+        order: 1,
+        visible: true,
+        content: {
+          title: 'مرحباً بكم في منصتنا',
+          subtitle: 'خدمات رقمية متطورة',
+          description: 'نقدم حلول مبتكرة وآمنة لاحتياجاتكم الرقمية',
+          buttonText: 'ابدأ الآن'
+        },
+        styles: {
+          background: '#f8fafc',
+          padding: '4rem 0',
+          margin: '0',
+          borderRadius: '0',
+          textAlign: 'center',
+          minHeight: '500px'
+        }
+      }
+    ];
   }
 
   async saveLandingPageSections(sections: LandingPageSection[]): Promise<void> {
