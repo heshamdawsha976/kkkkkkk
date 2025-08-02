@@ -84,6 +84,8 @@ const AdminPanel: React.FC = () => {
         return <BackupManager />;
       case 'customizer':
         return <LandingPageCustomizer />;
+      case 'admin-settings':
+        return <AdminSettingsManager />;
       case 'settings':
         return <SiteSettingsManager />;
       default:
