@@ -361,11 +361,22 @@ export class SupabaseDatabaseService implements DatabaseService {
       }
 
       // For other errors, use full error handling with rate limiting
-      const errorMessage = error instanceof Error ? error.message : String(error);
+      const errorMessage = this.extractErrorMessage(error);
       const errorKey = errorRateLimiter.createErrorKey('track_event', errorMessage);
 
       if (errorRateLimiter.shouldLogError(errorKey)) {
+        // Add additional context for better debugging
+        console.error('🚨 trackEvent database error:', {
+          originalError: error,
+          extractedMessage: errorMessage,
+          eventType,
+          metadataKeys: metadata ? Object.keys(metadata) : [],
+          timestamp: new Date().toISOString()
+        });
+
         errorHandlers.database(error, 'track_event', 'analytics_events');
+      } else {
+        console.debug('🔄 trackEvent error (rate limited):', errorMessage);
       }
     } catch (handlerError) {
       // If the error handler itself fails, use safe logging
