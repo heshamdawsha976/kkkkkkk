@@ -643,9 +643,13 @@ export class SupabaseDatabaseService implements DatabaseService {
           } else {
             // Handle completely empty objects with more specific messages
             if (constructorName === 'Object') {
-              return 'Database connection failed - empty response from server';
+              // Try to provide context-aware error messages
+              if (!supabase || !supabase.supabaseUrl) {
+                return 'Supabase client not properly configured - check environment variables';
+              }
+              return 'Database connection failed - server returned empty response (check network and Supabase status)';
             } else {
-              return `Database operation failed (empty ${constructorName} response)`;
+              return `Database operation failed (empty ${constructorName} response - possible API timeout)`;
             }
           }
         } catch (e) {
