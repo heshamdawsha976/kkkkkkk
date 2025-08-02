@@ -9,7 +9,7 @@ import SiteSettingsManager from './SiteSettingsManager';
 import { AnalyticsPanel } from './AnalyticsPanel';
 import UsersManager from './UsersManager';
 import ReportsManager from './ReportsManager';
-import BackupManager from './BackupManager';
+import { BackupManager } from './BackupManager';
 import LandingPageCustomizer from './LandingPageCustomizer';
 import PageBuilder from './VisualEditor/PageBuilder';
 import { useData } from '../../context/DataContext';
@@ -35,7 +35,7 @@ const AdminPanel: React.FC = () => {
   }
 
   const tabs = [
-    { id: 'dashboard' as TabType, name: 'لوحة التحكم', icon: Shield },
+    { id: 'dashboard' as TabType, name: 'لوحة الت��كم', icon: Shield },
     { id: 'builder' as TabType, name: 'منشئ الصفحات', icon: Edit3 },
     { id: 'services' as TabType, name: 'إدارة الخدمات', icon: Package },
     { id: 'payments' as TabType, name: 'طرق الدفع', icon: CreditCard },
