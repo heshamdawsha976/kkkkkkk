@@ -295,16 +295,16 @@ export class SupabaseDatabaseService implements DatabaseService {
           return this.offlineTrackEvent(eventType, metadata);
         }
 
-        // Use specific error handling for trackEvent
-        this.handleTrackEventError(error, eventType, metadata);
+        // Silent error handling
+        this.offlineTrackEvent(eventType, metadata);
       }
     } catch (error) {
       // Check if it's a network error
       if (this.isNetworkError(error)) {
         return this.offlineTrackEvent(eventType, metadata);
       }
-      // Catch any other errors with improved handling
-      this.handleTrackEventError(error, eventType, metadata);
+      // Silent error handling
+      this.offlineTrackEvent(eventType, metadata);
     }
   }
 

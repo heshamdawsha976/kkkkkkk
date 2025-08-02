@@ -8,8 +8,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { CustomizationProvider } from './context/CustomizationContext';
 import { env } from './utils/env';
 import { initializeGlobalErrorHandler } from './utils/globalErrorHandler';
-import './utils/disableTrackEventLogging'; // Suppress trackEvent error spam
-import './utils/trackEventCircuitBreaker'; // Circuit breaker for trackEvent
+import './utils/completeTrackEventSilencer'; // Complete silence for trackEvent errors
 
 function App() {
   useEffect(() => {
