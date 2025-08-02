@@ -295,7 +295,7 @@ const LandingPageWithDatabase: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white" dir="rtl">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white" dir={language === 'ar' ? 'rtl' : 'ltr'}>
       <SEOOptimizer 
         title={siteSettings?.company_name || "KYCtrust - خدمات التحقق الرقمية"}
         description="منصة رائدة في خدمات التحقق الرقمية والخدمات المالية المتطورة"

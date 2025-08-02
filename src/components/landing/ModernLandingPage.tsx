@@ -126,7 +126,7 @@ const ModernLandingPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-white" dir="rtl">
+    <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-white" dir={language === 'ar' ? 'rtl' : 'ltr'}>
       <SEOOptimizer 
         title={siteSettings?.company_name || "KYCtrust - خدمات التحقق الرقمية المتطورة"}
         description="منصة رائدة في خدمات التحقق الرقمية والخدمات المالية المتطورة مع تقنيات حديثة وأمان عالي"
@@ -278,7 +278,7 @@ const ModernLandingPage: React.FC = () => {
 
       {/* Modern Hero Section */}
       <ModernHeroSection
-        title="مرحباً ��ك في عصر"
+        title="مرحباً بك في عصر"
         titleGradient="الخدمات الرقمية المتطورة"
         subtitle="نحن نقود التحول الرقمي بحلول مبتكرة وموثوقة"
         description="منصة شاملة تجمع بين أحدث التقنيات والخبرة العميقة لتقديم خدمات رقمية استثنائية تلبي جميع احتياجاتك المالية والتجارية بأعلى معايير الجودة والأمان والابتكار"
@@ -347,7 +347,7 @@ const ModernLandingPage: React.FC = () => {
               </h2>
               
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
-                منذ تأسيسنا، نلتزم بتقديم خ��مات رقمية متطورة تجمع بين الابتكار والأمان والموثوقية. نحن نؤمن بأن التكنولوجيا يجب أن تكون في خدمة الإنسان وتسهل حياته اليومية.
+                منذ تأسيسنا، نلتزم بتقديم خدمات رقمية متطورة تجمع بين الابتكار والأمان والموثوقية. نحن نؤمن بأن التكنولوجيا يجب أن تكون في خدمة الإنسان وتسهل حياته اليومية.
               </p>
               
               <div className="space-y-4 mb-8">

@@ -102,7 +102,7 @@ const AdminPanel: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50" dir="rtl">
+    <div className="min-h-screen bg-gray-50" dir={language === 'ar' ? 'rtl' : 'ltr'}>
       <div className="flex">
         {/* Sidebar */}
         <div className="w-64 bg-white shadow-lg">
@@ -155,7 +155,7 @@ const AdminPanel: React.FC = () => {
                 onClick={handleLogout}
                 className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
               >
-                تس��يل الخروج
+                تسجيل الخروج
               </button>
             </div>
           </div>
