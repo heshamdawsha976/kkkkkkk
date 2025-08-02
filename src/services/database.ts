@@ -4,6 +4,7 @@ import { appState } from './stateManager';
 import { PERFORMANCE_CONFIG } from '../config/performance';
 import { errorHandlers } from '../utils/errorHandler';
 import { errorRateLimiter } from '../utils/errorRateLimiter';
+import { safeTrackEvent, trackEventCircuitBreaker } from '../utils/trackEventCircuitBreaker';
 
 export interface DatabaseService {
   // Services
