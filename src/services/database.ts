@@ -273,13 +273,13 @@ export class SupabaseDatabaseService implements DatabaseService {
 
       if (error) {
         console.debug('🔍 trackEvent Supabase error details:', {
-          error,
-          message: error.message,
-          code: error.code,
-          details: error.details,
-          hint: error.hint,
+          error: this.buildSafeErrorDetails(error),
+          message: this.extractErrorMessage(error),
+          code: this.safeGetProperty(error, 'code'),
+          details: this.safeGetProperty(error, 'details'),
+          hint: this.safeGetProperty(error, 'hint'),
           errorType: typeof error,
-          constructor: error.constructor?.name
+          constructor: error?.constructor?.name
         });
 
         // Check if it's a network error
@@ -289,11 +289,12 @@ export class SupabaseDatabaseService implements DatabaseService {
         }
 
         // Check for specific database errors that should be handled gracefully
-        if (error.code === 'PGRST301' || error.code === '42P01' || error.code === '42703') {
+        const errorCode = this.safeGetProperty(error, 'code');
+        if (errorCode === 'PGRST301' || errorCode === '42P01' || errorCode === '42703') {
           console.warn('🏗️ trackEvent: Database schema issue detected:', {
-            code: error.code,
-            message: error.message,
-            hint: error.hint,
+            code: errorCode,
+            message: this.extractErrorMessage(error),
+            hint: this.safeGetProperty(error, 'hint'),
             fallback: 'storing offline'
           });
           return this.offlineTrackEvent(eventType, metadata);
@@ -308,8 +309,20 @@ export class SupabaseDatabaseService implements DatabaseService {
         console.warn('🌐 trackEvent: Network error caught, storing offline');
         return this.offlineTrackEvent(eventType, metadata);
       }
-      // Catch any other errors
+      // Catch any other errors with improved handling
       this.handleTrackEventError(error, eventType, metadata);
+    }
+  }
+
+  // Safely get property from object
+  private safeGetProperty(obj: any, property: string): any {
+    try {
+      if (!obj || typeof obj !== 'object') {
+        return undefined;
+      }
+      return obj[property];
+    } catch (e) {
+      return undefined;
     }
   }
 
@@ -317,22 +330,28 @@ export class SupabaseDatabaseService implements DatabaseService {
   private isNetworkError(error: any): boolean {
     if (!error) return false;
 
-    const errorMessage = error.message || error.toString() || '';
-    const networkErrorPatterns = [
-      'Failed to fetch',
-      'Network request failed',
-      'TypeError: fetch',
-      'ERR_NETWORK',
-      'ERR_INTERNET_DISCONNECTED',
-      'Connection refused',
-      'Timeout',
-      'ENOTFOUND',
-      'ECONNREFUSED'
-    ];
+    try {
+      const errorMessage = this.extractErrorMessage(error).toLowerCase();
+      const networkErrorPatterns = [
+        'failed to fetch',
+        'network request failed',
+        'typeerror: fetch',
+        'err_network',
+        'err_internet_disconnected',
+        'connection refused',
+        'timeout',
+        'enotfound',
+        'econnrefused',
+        'network error',
+        'fetch error'
+      ];
 
-    return networkErrorPatterns.some(pattern =>
-      errorMessage.toLowerCase().includes(pattern.toLowerCase())
-    );
+      return networkErrorPatterns.some(pattern =>
+        errorMessage.includes(pattern)
+      );
+    } catch (e) {
+      return false;
+    }
   }
 
   // Specific error handler for trackEvent
@@ -344,7 +363,7 @@ export class SupabaseDatabaseService implements DatabaseService {
           error,
           type: typeof error,
           constructor: error?.constructor?.name,
-          keys: error && typeof error === 'object' ? Object.keys(error) : [],
+          keys: error && typeof error === 'object' ? this.safeGetKeys(error) : [],
           isError: error instanceof Error,
           isNetworkError: this.isNetworkError(error)
         });
@@ -352,8 +371,9 @@ export class SupabaseDatabaseService implements DatabaseService {
 
       // For network errors, use less noisy logging
       if (this.isNetworkError(error)) {
+        const networkMessage = this.extractErrorMessage(error);
         console.warn('🌐 trackEvent network issue:', {
-          message: error instanceof Error ? error.message : String(error),
+          message: networkMessage,
           eventType,
           fallback: 'stored offline'
         });
@@ -365,88 +385,252 @@ export class SupabaseDatabaseService implements DatabaseService {
       const errorKey = errorRateLimiter.createErrorKey('track_event', errorMessage);
 
       if (errorRateLimiter.shouldLogError(errorKey)) {
-        // Add additional context for better debugging
+        // Build safe error details to avoid circular references
+        const errorDetails = this.buildSafeErrorDetails(error);
+
         console.error('🚨 trackEvent database error:', JSON.stringify({
           message: errorMessage,
           eventType,
-          metadataKeys: metadata ? Object.keys(metadata) : [],
+          metadataKeys: metadata ? this.safeGetKeys(metadata) : [],
           timestamp: new Date().toISOString(),
-          errorDetails: {
-            type: typeof error,
-            constructor: error?.constructor?.name || 'Unknown',
-            keys: error && typeof error === 'object' ? Object.keys(error) : [],
-            rawMessage: error instanceof Error ? error.message : (error?.message || String(error))
-          }
+          errorDetails
         }, null, 2));
 
+        // Use the improved error handler
         errorHandlers.database(error, 'track_event', 'analytics_events');
       } else {
         console.debug('🔄 trackEvent error (rate limited):', errorMessage);
       }
     } catch (handlerError) {
-      // If the error handler itself fails, use safe logging
-      console.error('🔧 trackEvent error (backup handler):', JSON.stringify({
-        message: this.extractErrorMessage(error),
-        errorType: typeof error,
-        errorName: error instanceof Error ? error.name : 'Unknown',
+      // If the error handler itself fails, use minimal safe logging
+      const safeErrorMessage = this.extractErrorMessage(error);
+      const safeHandlerMessage = this.extractErrorMessage(handlerError);
+
+      console.error('🔧 trackEvent error (backup handler):', {
+        originalError: safeErrorMessage,
+        handlerError: safeHandlerMessage,
         eventType,
-        metadata: metadata || {},
-        timestamp: new Date().toISOString(),
-        handlerError: handlerError instanceof Error ? handlerError.message : String(handlerError)
-      }, null, 2));
+        timestamp: new Date().toISOString()
+      });
+    }
+  }
+
+  // Safely get object keys without throwing on circular references
+  private safeGetKeys(obj: any): string[] {
+    try {
+      if (!obj || typeof obj !== 'object') {
+        return [];
+      }
+      return Object.keys(obj);
+    } catch (e) {
+      return ['<enumeration-failed>'];
+    }
+  }
+
+  // Build safe error details object
+  private buildSafeErrorDetails(error: unknown): any {
+    try {
+      const details: any = {
+        type: typeof error,
+        constructor: 'Unknown'
+      };
+
+      if (error && typeof error === 'object') {
+        const obj = error as any;
+
+        // Safely get constructor name
+        try {
+          details.constructor = obj.constructor?.name || 'Object';
+        } catch (e) {
+          details.constructor = 'Unknown';
+        }
+
+        // Safely get keys
+        details.keys = this.safeGetKeys(error);
+
+        // Safely extract specific properties
+        const safeProperties = ['name', 'code', 'status', 'statusCode'];
+        safeProperties.forEach(prop => {
+          try {
+            const value = obj[prop];
+            if (value !== undefined && value !== null) {
+              details[prop] = String(value);
+            }
+          } catch (e) {
+            // Skip this property
+          }
+        });
+
+        // Extract raw message safely
+        try {
+          if (error instanceof Error) {
+            details.rawMessage = error.message;
+          } else if (obj.message) {
+            details.rawMessage = String(obj.message);
+          } else {
+            details.rawMessage = this.extractErrorMessage(error);
+          }
+        } catch (e) {
+          details.rawMessage = 'Message extraction failed';
+        }
+      } else {
+        details.rawMessage = String(error);
+      }
+
+      return details;
+    } catch (e) {
+      return {
+        type: typeof error,
+        constructor: 'Unknown',
+        rawMessage: 'Details extraction completely failed',
+        extractionError: e instanceof Error ? e.message : String(e)
+      };
     }
   }
 
   // Helper method to extract meaningful error messages
   private extractErrorMessage(error: unknown): string {
-    if (error instanceof Error) {
-      return error.message;
-    }
-
-    if (error && typeof error === 'object') {
-      const obj = error as any;
-
-      // Specific handling for Supabase/PostgrestError
-      if (obj.message && typeof obj.message === 'string') {
-        return obj.message;
+    try {
+      // Handle standard Error objects
+      if (error instanceof Error) {
+        return error.message || 'Error occurred (no message)';
       }
 
-      // Try other common error properties
-      const candidates = [
-        obj.details,
-        obj.hint,
-        obj.description,
-        obj.error,
-        obj.statusText,
-        obj.reason
-      ];
+      // Handle null/undefined
+      if (error === null || error === undefined) {
+        return 'Database operation failed (null/undefined error)';
+      }
 
-      for (const candidate of candidates) {
-        if (candidate && typeof candidate === 'string' && candidate.trim()) {
-          return candidate;
+      // Handle string errors
+      if (typeof error === 'string') {
+        return error.trim() || 'Database operation failed (empty string error)';
+      }
+
+      // Handle object errors (including Supabase errors)
+      if (error && typeof error === 'object') {
+        const obj = error as any;
+
+        // First, try to safely extract properties
+        let message = '';
+        let details = '';
+        let code = '';
+        let hint = '';
+
+        // Safe property extraction to avoid circular references
+        try {
+          message = obj.message || '';
+          details = obj.details || obj.detail || '';
+          code = obj.code || obj.status || obj.statusCode || '';
+          hint = obj.hint || obj.info || '';
+        } catch (e) {
+          // Property access failed, probably circular reference
+          return 'Database error (circular reference detected)';
+        }
+
+        // Try to build meaningful message from extracted properties
+        const messageParts: string[] = [];
+
+        if (message && typeof message === 'string' && message.trim()) {
+          messageParts.push(message.trim());
+        }
+
+        if (details && typeof details === 'string' && details.trim()) {
+          messageParts.push(`Details: ${details.trim()}`);
+        }
+
+        if (hint && typeof hint === 'string' && hint.trim()) {
+          messageParts.push(`Hint: ${hint.trim()}`);
+        }
+
+        if (code && typeof code === 'string' && code.trim()) {
+          messageParts.push(`Code: ${code.trim()}`);
+        }
+
+        if (messageParts.length > 0) {
+          return messageParts.join(' | ');
+        }
+
+        // Try other common error properties
+        const candidates = [
+          'description', 'error', 'statusText', 'reason', 'title', 'type'
+        ];
+
+        for (const candidate of candidates) {
+          try {
+            const value = obj[candidate];
+            if (value && typeof value === 'string' && value.trim() && value !== '[object Object]') {
+              return value.trim();
+            }
+          } catch (e) {
+            // Continue to next candidate
+            continue;
+          }
+        }
+
+        // Try toString if it exists and is safe
+        try {
+          if (obj.toString && typeof obj.toString === 'function') {
+            const stringified = obj.toString();
+            if (stringified &&
+                stringified !== '[object Object]' &&
+                stringified !== 'undefined' &&
+                stringified !== 'null' &&
+                stringified.trim()) {
+              return stringified.trim();
+            }
+          }
+        } catch (e) {
+          // toString failed
+        }
+
+        // Try to enumerate and describe the object safely
+        try {
+          const keys = Object.keys(obj);
+          const constructorName = obj.constructor?.name || 'Unknown';
+
+          if (keys.length > 0) {
+            // Limit to first few keys to avoid huge messages
+            const limitedKeys = keys.slice(0, 5);
+            const keysStr = limitedKeys.join(', ') + (keys.length > 5 ? '...' : '');
+            return `Database error (type: ${constructorName}, properties: [${keysStr}])`;
+          } else {
+            return `Database operation failed (empty ${constructorName} object)`;
+          }
+        } catch (e) {
+          return 'Database operation failed (object enumeration error)';
         }
       }
 
-      // If object has meaningful toString
-      if (obj.toString && typeof obj.toString === 'function') {
-        const stringified = obj.toString();
-        if (stringified !== '[object Object]' && stringified !== 'undefined' && stringified.trim()) {
-          return stringified;
+      // Handle other primitive types
+      if (typeof error === 'number') {
+        return `Database error code: ${error}`;
+      }
+
+      if (typeof error === 'boolean') {
+        return `Database operation failed (boolean: ${error})`;
+      }
+
+      // Final fallback for any other type
+      try {
+        const errorString = String(error);
+        if (errorString &&
+            errorString !== '[object Object]' &&
+            errorString !== 'undefined' &&
+            errorString !== 'null' &&
+            errorString.trim()) {
+          return errorString.trim();
         }
+      } catch (e) {
+        // String conversion failed
       }
 
-      // Last resort: try to describe the error object
-      const keys = Object.keys(obj);
-      if (keys.length > 0) {
-        return `Database error (type: ${obj.constructor?.name || 'Unknown'}, keys: ${keys.join(', ')})`;
-      }
+      // Ultimate fallback
+      return `Database operation failed (unknown error type: ${typeof error})`;
 
-      return 'Database operation failed (empty error object)';
+    } catch (extractionError) {
+      // Error in error extraction itself
+      return `Database operation failed (error extraction failed: ${extractionError instanceof Error ? extractionError.message : 'unknown'})`;
     }
-
-    const errorString = String(error);
-    return errorString && errorString !== '[object Object]' && errorString !== 'undefined' && errorString.trim()
-           ? errorString : 'Unknown database error';
   }
 
   // Offline trackEvent fallback
