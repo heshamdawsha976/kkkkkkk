@@ -66,6 +66,8 @@ const AdminPanel: React.FC = () => {
         return <Dashboard />;
       case 'builder':
         return <PageBuilder />;
+      case 'landing-editor':
+        return <LandingPageEditor />;
       case 'services':
         return <ServicesManager />;
       case 'payments':
