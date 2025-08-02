@@ -103,10 +103,16 @@ export const serializeError = (error: unknown, context?: ErrorContext): Serializ
       // If still no message, describe the object
       if (!message) {
         const keys = Object.keys(obj);
+        const constructorName = obj.constructor?.name || 'Object';
         if (keys.length > 0) {
-          message = `Unknown error (type: ${obj.constructor?.name || 'Object'}, properties: ${keys.join(', ')})`;
+          message = `Unknown error (type: ${constructorName}, properties: ${keys.join(', ')})`;
         } else {
-          message = 'Unknown database error occurred (empty object)';
+          // Provide more specific messages for empty objects
+          if (constructorName === 'Object') {
+            message = 'Database connection interrupted - no error details available';
+          } else {
+            message = `Database operation failed (empty ${constructorName} response)`;
+          }
         }
       }
       const name = obj.name || obj.type || obj.constructor?.name || 'DatabaseError';
