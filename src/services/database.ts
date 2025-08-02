@@ -385,14 +385,15 @@ export class SupabaseDatabaseService implements DatabaseService {
       }
     } catch (handlerError) {
       // If the error handler itself fails, use safe logging
-      console.error('🔧 trackEvent error (backup handler):', {
-        originalError: this.extractErrorMessage(error),
+      console.error('🔧 trackEvent error (backup handler):', JSON.stringify({
+        message: this.extractErrorMessage(error),
         errorType: typeof error,
         errorName: error instanceof Error ? error.name : 'Unknown',
         eventType,
-        metadata: JSON.stringify(metadata || {}),
-        timestamp: new Date().toISOString()
-      });
+        metadata: metadata || {},
+        timestamp: new Date().toISOString(),
+        handlerError: handlerError instanceof Error ? handlerError.message : String(handlerError)
+      }, null, 2));
     }
   }
 
