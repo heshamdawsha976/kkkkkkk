@@ -297,9 +297,19 @@ export const LandingPageEditor: React.FC = () => {
     }
   }, []);
 
-  const saveSections = (newSections: LandingPageSection[]) => {
-    localStorage.setItem('landing-page-sections', JSON.stringify(newSections));
-    setSections(newSections);
+  const saveSections = async (newSections: LandingPageSection[]) => {
+    try {
+      await landingPageService.saveLandingPageSections(newSections);
+      setSections(newSections);
+      toast.success('تم حفظ الأقسام بنجاح');
+    } catch (error) {
+      console.error('Error saving sections:', error);
+      toast.error('فشل في حفظ الأقسام');
+
+      // Fallback to localStorage
+      localStorage.setItem('landing-page-sections', JSON.stringify(newSections));
+      setSections(newSections);
+    }
   };
 
   const moveSection = (dragIndex: number, hoverIndex: number) => {
@@ -715,7 +725,7 @@ export const LandingPageEditor: React.FC = () => {
                       
                       <div>
                         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                          محاذاة النص
+                          محا��اة النص
                         </label>
                         <select
                           value={editForm.styles?.textAlign || 'center'}
