@@ -20,7 +20,7 @@ function App() {
 
     // Test error logging in development mode
     if (env.DEBUG_MODE) {
-      console.log('�� Error logging system initialized');
+      // Error logging system initialized
 
       // Test error logging if URL contains debug parameter
       if (window.location.search.includes('debug-errors')) {
