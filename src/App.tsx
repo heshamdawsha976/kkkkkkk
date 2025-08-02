@@ -11,6 +11,7 @@ import { initializeGlobalErrorHandler } from './utils/globalErrorHandler';
 import './utils/trackEventErrorFix'; // Apply trackEvent error fix immediately
 import './utils/emergencyTrackEventPatch'; // Emergency comprehensive fix
 import './utils/immediateTrackEventTest'; // Test the fix immediately
+import './utils/testTrackEventFix'; // Test enhanced error handling
 
 function App() {
   useEffect(() => {
@@ -19,7 +20,7 @@ function App() {
 
     // Test error logging in development mode
     if (env.DEBUG_MODE) {
-      console.log('🔧 Error logging system initialized');
+      console.log('�� Error logging system initialized');
 
       // Test error logging if URL contains debug parameter
       if (window.location.search.includes('debug-errors')) {
