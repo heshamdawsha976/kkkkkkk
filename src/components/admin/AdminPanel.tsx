@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import {
   Shield, Settings, Package, CreditCard, Inbox, BarChart3, RefreshCw,
   Users, FileText, Database, Palette, Edit3, User, Move, Paintbrush,
-  Sliders, Grip, Layers, Layout
+  Sliders, Grip, Layers, Layout, Grid
 } from 'lucide-react';
 import LoginForm from './LoginForm';
 import Dashboard from './Dashboard';
