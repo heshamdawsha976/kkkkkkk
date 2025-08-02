@@ -22,11 +22,13 @@ import { BackupManager } from './BackupManager';
 import LandingPageCustomizer from './LandingPageCustomizer';
 import PageBuilder from './VisualEditor/PageBuilder';
 import { useData } from '../../context/DataContext';
+import { useTheme } from '../../context/ThemeContext';
 
 type TabType = 'dashboard' | 'services' | 'services-layout' | 'payments' | 'orders' | 'analytics' | 'users' | 'reports' | 'backup' | 'customizer' | 'builder' | 'landing-editor' | 'drag-drop' | 'themes' | 'admin-settings' | 'settings';
 
 const AdminPanel: React.FC = () => {
   const { refreshData, loading } = useData();
+  const { language } = useTheme();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [activeTab, setActiveTab] = useState<TabType>('dashboard');
 
