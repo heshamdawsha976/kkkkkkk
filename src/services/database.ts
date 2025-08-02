@@ -381,7 +381,7 @@ export class SupabaseDatabaseService implements DatabaseService {
     } catch (handlerError) {
       // If the error handler itself fails, use safe logging
       console.error('🔧 trackEvent error (backup handler):', {
-        originalError: error instanceof Error ? error.message : String(error),
+        originalError: this.extractErrorMessage(error),
         errorType: typeof error,
         errorName: error instanceof Error ? error.name : 'Unknown',
         eventType,
