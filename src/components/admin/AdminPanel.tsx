@@ -48,6 +48,7 @@ const AdminPanel: React.FC = () => {
     { id: 'builder' as TabType, name: 'منشئ الصفحات', icon: Edit3 },
     { id: 'landing-editor' as TabType, name: 'محرر الهبوط', icon: Layout },
     { id: 'services' as TabType, name: 'إدارة الخدمات', icon: Package },
+    { id: 'services-layout' as TabType, name: 'تخطيط الخدمات', icon: Grid },
     { id: 'payments' as TabType, name: 'طرق الدفع', icon: CreditCard },
     { id: 'orders' as TabType, name: 'الطلبات', icon: Inbox },
     { id: 'analytics' as TabType, name: 'التحليلات', icon: BarChart3 },
