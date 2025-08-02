@@ -405,13 +405,47 @@ export class SupabaseDatabaseService implements DatabaseService {
 
     if (error && typeof error === 'object') {
       const obj = error as any;
-      return obj.message || obj.details || obj.hint || obj.description || obj.error ||
-             (obj.toString && obj.toString() !== '[object Object]' ? obj.toString() : '') ||
-             'Database operation failed';
+
+      // Specific handling for Supabase/PostgrestError
+      if (obj.message && typeof obj.message === 'string') {
+        return obj.message;
+      }
+
+      // Try other common error properties
+      const candidates = [
+        obj.details,
+        obj.hint,
+        obj.description,
+        obj.error,
+        obj.statusText,
+        obj.reason
+      ];
+
+      for (const candidate of candidates) {
+        if (candidate && typeof candidate === 'string' && candidate.trim()) {
+          return candidate;
+        }
+      }
+
+      // If object has meaningful toString
+      if (obj.toString && typeof obj.toString === 'function') {
+        const stringified = obj.toString();
+        if (stringified !== '[object Object]' && stringified !== 'undefined' && stringified.trim()) {
+          return stringified;
+        }
+      }
+
+      // Last resort: try to describe the error object
+      const keys = Object.keys(obj);
+      if (keys.length > 0) {
+        return `Database error (type: ${obj.constructor?.name || 'Unknown'}, keys: ${keys.join(', ')})`;
+      }
+
+      return 'Database operation failed (empty error object)';
     }
 
     const errorString = String(error);
-    return errorString && errorString !== '[object Object]' && errorString !== 'undefined'
+    return errorString && errorString !== '[object Object]' && errorString !== 'undefined' && errorString.trim()
            ? errorString : 'Unknown database error';
   }
 
