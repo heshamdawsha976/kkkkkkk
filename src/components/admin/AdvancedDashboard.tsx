@@ -154,7 +154,7 @@ const AdvancedDashboard: React.FC = () => {
             </button>
             
             <button className="flex items-center px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
-              <Refresh className="h-4 w-4 ml-2" />
+              <RefreshCw className="h-4 w-4 ml-2" />
               تحديث
             </button>
           </div>
@@ -166,7 +166,7 @@ const AdvancedDashboard: React.FC = () => {
         <div className="bg-white dark:bg-gray-800 rounded-xl p-4 border border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">المستخدمون الن��طون</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">المستخدمون النشطون</p>
               <p className="text-2xl font-bold text-green-600">
                 <CounterAnimation value={realTimeData.activeUsers} />
               </p>
