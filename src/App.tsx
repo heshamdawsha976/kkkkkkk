@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
-import LandingPageWithDatabase from './components/LandingPageWithDatabase';
-import AdminPanel from './components/admin/AdminPanel';
+import ModernLandingPage from './components/landing/ModernLandingPage';
+import EnhancedAdminPanel from './components/admin/EnhancedAdminPanel';
 import { DataProvider } from './context/DataContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { CustomizationProvider } from './context/CustomizationContext';
@@ -46,8 +46,8 @@ function App() {
           <div className="min-h-screen transition-colors duration-300 dark:bg-gray-900">
             <Router>
               <Routes>
-                <Route path="/" element={<LandingPageWithDatabase />} />
-                <Route path="/admin" element={<AdminPanel />} />
+                <Route path="/" element={<ModernLandingPage />} />
+                <Route path="/admin" element={<EnhancedAdminPanel />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </Router>

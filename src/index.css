@@ -6,6 +6,8 @@
 @tailwind components;
 @tailwind utilities;
 
+@import './styles/enhanced.css';
+
 /* CSS Variables for Customization */
 :root {
   --primary-color: #3b82f6;
