@@ -1,6 +1,6 @@
 /**
  * Centralized Error Handling Utility
- * أداة مركزية للتعامل مع الأخطاء
+ * أداة مر��زية للتعامل مع الأخطاء
  * 
  * Provides consistent error logging and handling across the application
  * يوفر تسجيل وإدارة أخطاء متسقة عبر التطبيق
@@ -81,9 +81,34 @@ export const serializeError = (error: unknown, context?: ErrorContext): Serializ
       const obj = error as any;
 
       // Try to get common error properties - improved extraction
-      const message = obj.message || obj.error || obj.description || obj.msg || obj.reason || obj.statusText ||
-                     (obj.toString && obj.toString() !== '[object Object]' ? obj.toString() : '') ||
-                     'Unknown database error occurred';
+      let message = '';
+
+      // Try specific properties first
+      const messageProps = ['message', 'error', 'description', 'msg', 'reason', 'statusText', 'details', 'hint'];
+      for (const prop of messageProps) {
+        if (obj[prop] && typeof obj[prop] === 'string' && obj[prop].trim()) {
+          message = obj[prop];
+          break;
+        }
+      }
+
+      // If no message found, try toString
+      if (!message && obj.toString && typeof obj.toString === 'function') {
+        const stringified = obj.toString();
+        if (stringified !== '[object Object]' && stringified !== 'undefined' && stringified.trim()) {
+          message = stringified;
+        }
+      }
+
+      // If still no message, describe the object
+      if (!message) {
+        const keys = Object.keys(obj);
+        if (keys.length > 0) {
+          message = `Unknown error (type: ${obj.constructor?.name || 'Object'}, properties: ${keys.join(', ')})`;
+        } else {
+          message = 'Unknown database error occurred (empty object)';
+        }
+      }
       const name = obj.name || obj.type || obj.constructor?.name || 'DatabaseError';
       const code = obj.code || obj.status || obj.statusCode || obj.errno || '';
       const details = obj.details || obj.detail || obj.hint || obj.info || '';
