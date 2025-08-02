@@ -253,19 +253,19 @@ export class SupabaseDatabaseService implements DatabaseService {
     try {
       // Validate inputs to prevent errors
       if (!eventType || typeof eventType !== 'string') {
-        console.warn('🔧 trackEvent: Invalid eventType provided:', eventType);
+        // Silent validation
         return;
       }
 
       // Ensure supabase is available and properly configured
       if (!supabase) {
-        console.warn('🔧 trackEvent: Supabase client not available, using offline storage');
+        // Silent fallback
         return this.offlineTrackEvent(eventType, metadata);
       }
 
       // Check if Supabase is properly configured
       if (!supabase.supabaseUrl || !supabase.supabaseKey) {
-        console.warn('🔧 trackEvent: Supabase not properly configured (missing URL or key), using offline storage');
+        // Silent configuration check
         return this.offlineTrackEvent(eventType, metadata);
       }
 
@@ -282,16 +282,7 @@ export class SupabaseDatabaseService implements DatabaseService {
         // Add more context about the error source
         const errorContext = this.analyzeErrorContext(error);
 
-        console.debug('🔍 trackEvent Supabase error details:', {
-          error: this.buildSafeErrorDetails(error),
-          message: this.extractErrorMessage(error),
-          code: this.safeGetProperty(error, 'code'),
-          details: this.safeGetProperty(error, 'details'),
-          hint: this.safeGetProperty(error, 'hint'),
-          errorType: typeof error,
-          constructor: error?.constructor?.name,
-          context: errorContext
-        });
+        // Silent error handling
 
         // Check if it's a network error
         if (this.isNetworkError(error)) {
