@@ -286,19 +286,12 @@ export class SupabaseDatabaseService implements DatabaseService {
 
         // Check if it's a network error
         if (this.isNetworkError(error)) {
-          console.warn('🌐 trackEvent: Network error detected, storing offline');
           return this.offlineTrackEvent(eventType, metadata);
         }
 
         // Check for specific database errors that should be handled gracefully
         const errorCode = this.safeGetProperty(error, 'code');
         if (errorCode === 'PGRST301' || errorCode === '42P01' || errorCode === '42703') {
-          console.warn('🏗️ trackEvent: Database schema issue detected:', {
-            code: errorCode,
-            message: this.extractErrorMessage(error),
-            hint: this.safeGetProperty(error, 'hint'),
-            fallback: 'storing offline'
-          });
           return this.offlineTrackEvent(eventType, metadata);
         }
 
@@ -308,7 +301,6 @@ export class SupabaseDatabaseService implements DatabaseService {
     } catch (error) {
       // Check if it's a network error
       if (this.isNetworkError(error)) {
-        console.warn('🌐 trackEvent: Network error caught, storing offline');
         return this.offlineTrackEvent(eventType, metadata);
       }
       // Catch any other errors with improved handling
