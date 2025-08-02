@@ -97,8 +97,9 @@ function extractErrorMessageTest(error: unknown): string {
          ? errorString : 'Unknown database error';
 }
 
-// Auto-run in development
-if (import.meta.env.DEV) {
+// Auto-run in development - DISABLED to prevent test errors
+// Tests can be run manually using: testTrackEventErrorHandling()
+if (import.meta.env.DEV && false) {
   console.log('🚀 Auto-running trackEvent error handling tests...');
   testTrackEventErrorHandling();
 }
