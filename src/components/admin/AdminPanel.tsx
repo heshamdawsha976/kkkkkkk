@@ -72,6 +72,8 @@ const AdminPanel: React.FC = () => {
         return <LandingPageEditor />;
       case 'services':
         return <ServicesManager />;
+      case 'services-layout':
+        return <ServicesLayoutEditor />;
       case 'payments':
         return <PaymentMethodsManager />;
       case 'orders':
@@ -153,7 +155,7 @@ const AdminPanel: React.FC = () => {
                 onClick={handleLogout}
                 className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
               >
-                تسجيل الخروج
+                تس��يل الخروج
               </button>
             </div>
           </div>
