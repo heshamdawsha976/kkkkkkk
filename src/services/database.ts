@@ -391,6 +391,24 @@ export class SupabaseDatabaseService implements DatabaseService {
     }
   }
 
+  // Helper method to extract meaningful error messages
+  private extractErrorMessage(error: unknown): string {
+    if (error instanceof Error) {
+      return error.message;
+    }
+
+    if (error && typeof error === 'object') {
+      const obj = error as any;
+      return obj.message || obj.details || obj.hint || obj.description || obj.error ||
+             (obj.toString && obj.toString() !== '[object Object]' ? obj.toString() : '') ||
+             'Database operation failed';
+    }
+
+    const errorString = String(error);
+    return errorString && errorString !== '[object Object]' && errorString !== 'undefined'
+           ? errorString : 'Unknown database error';
+  }
+
   // Offline trackEvent fallback
   private offlineTrackEvent(eventType: string, metadata: any): void {
     try {
