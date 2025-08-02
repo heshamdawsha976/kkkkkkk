@@ -129,7 +129,7 @@ export const PaymentMethodsManager: React.FC = () => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(methods)
     }).catch(error => {
-      console.log('API غير متاح، تم الحفظ محلياً فقط');
+      // API fallback - saved locally only
     });
   };
 

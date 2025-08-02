@@ -224,7 +224,7 @@ const LandingPage: React.FC = () => {
   // Listen for page published events
   useEffect(() => {
     const handlePagePublished = (event: any) => {
-      console.log('Page published, refreshing data...');
+      // Page published, refreshing data
       refreshData();
       // Optionally show a toast
       if (typeof window !== 'undefined') {
@@ -696,7 +696,7 @@ const LandingPage: React.FC = () => {
                         e.stopPropagation();
                         const whatsappNumber = siteSettings?.whatsappNumber || '+966501234567';
                         const message = language === 'ar'
-                          ? `السلام عليكم، أريد طلب خدمة ${service.name} بسعر ${service.price}`
+                          ? `السلا�� عليكم، أريد طلب خدمة ${service.name} بسعر ${service.price}`
                           : `Hello, I would like to order ${service.name} service for ${service.price}`;
                         const whatsappUrl = `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
                         window.open(whatsappUrl, '_blank');
@@ -740,7 +740,7 @@ const LandingPage: React.FC = () => {
               onClick={() => {
                 const whatsappNumber = siteSettings?.whatsappNumber || '+966501234567';
                 const message = language === 'ar'
-                  ? 'السلام عليكم، أريد الاستفسار عن الخدمات المتاحة وأسعارها'
+                  ? '��لسلام عليكم، أريد الاستفسار عن الخدمات المتاحة وأسعارها'
                   : 'Hello, I would like to inquire about available services and their prices';
                 const whatsappUrl = `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
                 window.open(whatsappUrl, '_blank');
@@ -1015,7 +1015,7 @@ const LandingPage: React.FC = () => {
                 a: 'نعم، نحن نستخدم أعلى معايير الأمان والتشفير. جميع البيانات محمية ولا نحتفظ بأي معلومات حساسة.'
               },
               {
-                q: 'ما ��ي طرق الدفع المتاحة؟',
+                q: '��ا ��ي طرق الدفع المتاحة؟',
                 a: 'نقبل الدفع عبر فودافون كاش، USDT، وطرق دفع أخرى. يمكنك مراجعة جميع الطرق المتاحة في قسم طرق الدفع.'
               },
               {
