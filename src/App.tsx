@@ -8,12 +8,8 @@ import { ThemeProvider } from './context/ThemeContext';
 import { CustomizationProvider } from './context/CustomizationContext';
 import { env } from './utils/env';
 import { initializeGlobalErrorHandler } from './utils/globalErrorHandler';
-import './utils/trackEventErrorFix'; // Apply trackEvent error fix immediately
-import './utils/emergencyTrackEventPatch'; // Emergency comprehensive fix
-import './utils/immediateTrackEventTest'; // Test the fix immediately
-import './utils/testTrackEventFix'; // Test enhanced error handling
-import './utils/testTrackEventErrorFix'; // Test latest error handling fixes
-import './utils/trackEventErrorMonitor'; // Real-time error monitoring
+import './utils/disableTrackEventLogging'; // Suppress trackEvent error spam
+import './utils/trackEventCircuitBreaker'; // Circuit breaker for trackEvent
 
 function App() {
   useEffect(() => {
