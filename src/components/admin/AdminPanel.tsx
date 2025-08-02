@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import {
   Shield, Settings, Package, CreditCard, Inbox, BarChart3, RefreshCw,
   Users, FileText, Database, Palette, Edit3, User, Move, Paintbrush,
-  Sliders, Grip, Layers
+  Sliders, Grip, Layers, Layout
 } from 'lucide-react';
 import LoginForm from './LoginForm';
 import Dashboard from './Dashboard';
@@ -13,6 +13,7 @@ import SiteSettingsManager from './SiteSettingsManager';
 import AdminSettingsManager from './AdminSettingsManager';
 import DragDropManager from './DragDropManager';
 import ThemeManager from './ThemeManager';
+import LandingPageEditor from './LandingPageEditor';
 import { AnalyticsPanel } from './AnalyticsPanel';
 import UsersManager from './UsersManager';
 import ReportsManager from './ReportsManager';
