@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  Eye, Save, RefreshCw, Settings, Palette, Type, Layout, 
+import {
+  Eye, Save, RefreshCw, Settings, Palette, Type, Layout,
   Image, Video, Grid, Plus, Trash2, Edit3, Copy, Move,
   Monitor, Smartphone, Tablet, Code, Download, Upload,
   Layers, Sliders, Sparkles, Target, TrendingUp, Star,
@@ -10,42 +10,9 @@ import {
 import { DndProvider, useDrag, useDrop } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 import toast from 'react-hot-toast';
+import { landingPageService, type LandingPageSection } from '../../services/landingPageService';
 
-interface LandingPageSection {
-  id: string;
-  type: 'hero' | 'services' | 'about' | 'features' | 'testimonials' | 'stats' | 'cta' | 'footer' | 'custom';
-  name: string;
-  order: number;
-  visible: boolean;
-  content: {
-    title?: string;
-    subtitle?: string;
-    description?: string;
-    buttonText?: string;
-    buttonLink?: string;
-    image?: string;
-    background?: string;
-    textColor?: string;
-    items?: any[];
-    customHTML?: string;
-  };
-  styles: {
-    background: string;
-    padding: string;
-    margin: string;
-    borderRadius: string;
-    textAlign: 'left' | 'center' | 'right';
-    minHeight: string;
-    gradient?: string;
-    shadow?: string;
-    border?: string;
-  };
-  animation?: {
-    type: 'none' | 'fadeIn' | 'slideUp' | 'slideLeft' | 'slideRight' | 'zoom' | 'bounce';
-    duration: string;
-    delay: string;
-  };
-}
+// LandingPageSection interface is now imported from landingPageService
 
 const sectionTemplates: Partial<LandingPageSection>[] = [
   {
