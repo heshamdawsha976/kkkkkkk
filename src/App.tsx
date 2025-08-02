@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
-import LandingPage from './components/LandingPage';
+import LandingPageWithDatabase from './components/LandingPageWithDatabase';
 import AdminPanel from './components/admin/AdminPanel';
 import { DataProvider } from './context/DataContext';
 import { ThemeProvider } from './context/ThemeContext';
