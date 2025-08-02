@@ -529,18 +529,12 @@ CREATE POLICY "Admins can manage all orders" ON orders
 -- INITIAL DATA
 -- ============================================
 
--- Insert default admin user (password: admin123)
-INSERT INTO users (id, email, password_hash, role, first_name, last_name, is_active, is_verified)
-VALUES (
-    gen_random_uuid(),
-    'admin@kyctrust.com',
-    '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LfWppDaGq0MpbKOFK', -- admin123
-    'admin',
-    'مدير',
-    'النظام',
-    true,
-    true
-) ON CONFLICT (email) DO NOTHING;
+-- Admin user will be created automatically through the secure setup process
+-- No default admin credentials for security reasons
+-- The application will prompt for secure password creation on first login
+
+-- Note: Admin authentication is now handled by the frontend security system
+-- with PBKDF2 password hashing and secure session management
 
 -- Insert default services
 INSERT INTO services (name, name_en, description, category, price, estimated_duration, features, is_active, icon)
